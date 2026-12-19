@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>H&amp;H Creations</title>
+<meta name="description" content="H&amp;H Creations handmade candles: peony and daisy flower candles, cement pot candles, scented mini glass candles and tealights. Order on WhatsApp. Bulk pricing for hotels and events.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#EAE3D2,#1b1612);--paper:light-dark(#f6f1e6,#241d18);--card:light-dark(#fff,#211a15);--ink:light-dark(#14181c,#f1e9da);--muted:light-dark(#5f5a4e,#b9ae9b);--line:light-dark(#d3c8b0,#3d342c);--night:#1d140f;--flame:#f4a840;--acc:light-dark(#b4561a,#f2a14b);--cream:#f1e9da;--wa:#1f9d55}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Jost,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}a{color:inherit}
+.band{padding-block:clamp(48px,7vw,100px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1200px;margin:0 auto}
+h1,h2,h3{font-weight:300;line-height:1.05;margin:0}
+h2{font-size:clamp(34px,4.6vw,52px);margin-bottom:12px}
+p{max-width:62ch}
+.lead{font-size:19px;color:var(--muted);margin-top:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:10px 24px;border-radius:99px;font:inherit;font-size:16px;font-weight:500;text-decoration:none;border:1px solid transparent;cursor:pointer}
+.btn.f{background:var(--flame);color:#231a14;box-shadow:0 6px 30px #f4a84040}
+.btn.o{border-color:#f1e9da66;color:var(--cream);background:transparent}
+.btn.d{background:var(--ink);color:var(--bg)}
+.btn.w{background:var(--wa);color:#fff}
+.btn svg{width:20px;height:20px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:#1d140fe8;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--cream);display:flex;align-items:center;gap:16px;padding:8px max(5vw,16px)}
+nav .brand{flex:1;display:flex}
+nav .brand img{height:44px}
+nav .links{display:flex;gap:2px;flex-wrap:wrap;align-items:center}
+nav .links a{text-decoration:none;padding:10px 12px;border-radius:99px;font-size:16px}
+nav .links a:hover{background:#ffffff14}
+nav .links a.cta{background:var(--flame);color:#231a14;font-weight:500;padding-inline:18px;margin-left:6px}
+nav .cnt{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:99px;background:#231a14;color:var(--flame);font-size:13px;margin-left:6px;padding:0 6px}
+@media(max-width:700px){nav .links a:not(.cta){display:none}}
+/* hero */
+.hero{position:relative;overflow:hidden;color:var(--cream);background:radial-gradient(circle at 74% 46%,#6b4524 0,#3a2516 26%,var(--night) 58%);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,64px);align-items:center;min-height:clamp(600px,90vh,860px);padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 12% 18%,#f4a84022 0 40px,#0000 41px),radial-gradient(circle at 40% 86%,#f4a8401a 0 70px,#0000 71px),radial-gradient(circle at 92% 12%,#f4a8402a 0 26px,#0000 27px),radial-gradient(circle at 58% 10%,#f4a84014 0 54px,#0000 55px),radial-gradient(circle at 96% 80%,#f4a8401c 0 44px,#0000 45px)}
+.hero .txt{position:relative;max-width:600px;justify-self:end}
+.hero h1{font-size:clamp(46px,6.6vw,88px);font-weight:200;letter-spacing:-.015em}
+.hero h1 em{font-style:normal;color:var(--flame)}
+.hero p{color:#e4d8c3;font-size:clamp(18px,1.6vw,21px);margin:22px 0 0}
+.hero .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.stats{display:flex;gap:clamp(18px,3vw,40px);flex-wrap:wrap;margin-top:36px;padding-top:22px;border-top:1px solid #f1e9da26}
+.stats b{display:block;font-size:clamp(28px,3vw,38px);font-weight:300;color:var(--flame);line-height:1}
+.stats span{font-size:15px;color:#cbbfa9}
+.col{position:relative;width:100%;max-width:620px;aspect-ratio:1/1.02;justify-self:start}
+.col img{width:100%;height:100%;object-fit:cover}
+.col .halo{position:absolute;left:14%;top:-2%;width:74%;height:104%;border-radius:999px 999px 36px 36px;border:1px solid #f4a84055}
+.col .arch{position:absolute;left:19%;top:3%;width:64%;height:94%;border-radius:999px 999px 28px 28px;overflow:hidden;box-shadow:0 30px 80px #000a,0 0 120px #f4a84030}
+.col .arch img{object-position:50% 55%}
+.col .c{position:absolute;border-radius:50%;overflow:hidden;border:6px solid var(--cream);box-shadow:0 18px 40px #0008}
+.col .c1{width:34%;aspect-ratio:1;left:0;bottom:6%}
+.col .c2{width:27%;aspect-ratio:1;right:2%;top:4%}
+.col .c3{width:22%;aspect-ratio:1;right:0;bottom:22%}
+.col .chip{position:absolute;left:30%;bottom:-1%;background:var(--cream);color:#231a14;border-radius:18px;padding:12px 18px;box-shadow:0 16px 40px #0008;display:flex;align-items:center;gap:12px}
+.col .chip i{width:12px;height:12px;border-radius:50%;background:var(--wa);box-shadow:0 0 0 5px #1f9d5533;flex:none}
+.col .chip b{display:block;font-weight:500;font-size:16px;line-height:1.2}
+.col .chip small{font-size:14px;color:#5f5a4e}
+.bob{animation:bob 6s ease-in-out infinite alternate}.bob.b{animation-duration:7.5s;animation-delay:-2s}.bob.c{animation-duration:5.5s;animation-delay:-4s}
+@keyframes bob{to{transform:translateY(-14px)}}
+.rise>*{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}.rise>*:nth-child(2){animation-delay:.12s}.rise>*:nth-child(3){animation-delay:.24s}.rise>*:nth-child(4){animation-delay:.36s}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}}
+@media(prefers-reduced-motion:reduce){.bob,.rise>*{animation:none}}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr);background:radial-gradient(circle at 50% 72%,#6b4524 0,#3a2516 30%,var(--night) 62%)}.hero .txt{justify-self:start}.col{justify-self:center;max-width:460px}}
+/* strip */
+.strip{background:var(--flame);color:#231a14;padding:16px max(5vw,16px)}
+.strip .in{display:flex;justify-content:space-around;gap:12px 32px;flex-wrap:wrap;font-size:17px}
+.strip span{display:flex;align-items:center;gap:10px}
+.strip svg{width:24px;height:24px;flex:none}
+/* shop */
+.shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px;margin-top:34px}
+.pc{background:var(--card);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 8px 30px light-dark(#5a3d2a14,#0005)}
+.pc .ph{aspect-ratio:4/4.2;overflow:hidden;background:var(--paper)}
+.pc .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.pc:hover .ph img{transform:scale(1.04)}
+.pc .bd{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.pc h3{font-size:21px;font-weight:400}
+.pc p{margin:0;color:var(--muted);font-size:15px;flex:1}
+.pc .pr{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}
+.pc .amt{font-size:26px;font-weight:300}
+.step{display:flex;align-items:center;gap:4px}
+.step button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:20px;cursor:pointer}
+.step output{min-width:30px;text-align:center;font-weight:500}
+.pc .add{min-height:44px;padding:8px 18px}
+.tag{font-size:13px;color:var(--acc);font-weight:500}
+.soonh{font-size:clamp(26px,3vw,34px);margin:56px 0 4px}
+.soon{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px;margin-top:18px}
+.sc{background:var(--card);border-radius:20px;overflow:hidden;position:relative}
+.sc img{width:100%;aspect-ratio:5/4;object-fit:cover}
+.sc .bd{padding:12px 16px 16px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.sc h4{margin:0;font-size:18px;font-weight:400}
+.sc .amt{font-size:20px;font-weight:300;white-space:nowrap}
+.sc .rb{position:absolute;top:12px;left:12px;background:#b3262e;color:#fff;font-size:13px;font-weight:500;border-radius:99px;padding:3px 12px}
+@media(prefers-reduced-motion:reduce){.pc .ph img{transition:none}html{scroll-behavior:auto}}
+/* gallery */
+.gal{background:var(--night);color:var(--cream)}
+.gal .lead{color:#cbbfa9}
+.mosaic{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(150px,18vw,240px);gap:14px;margin-top:30px}
+.mosaic figure{margin:0;border-radius:18px;overflow:hidden;position:relative}
+.mosaic img{width:100%;height:100%;object-fit:cover}
+.mosaic figcaption{position:absolute;left:0;right:0;bottom:0;padding:24px 14px 10px;background:linear-gradient(#0000,#000a);font-size:15px}
+.mosaic .t{grid-row:span 2}.mosaic .w{grid-column:span 2}
+@media(max-width:760px){.mosaic{grid-template-columns:repeat(2,minmax(0,1fr))}.mosaic .w{grid-column:span 2}}
+/* bulk */
+.bulk{background:var(--paper)}
+.bgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:30px;align-items:start}
+@media(max-width:900px){.bgrid{grid-template-columns:minmax(0,1fr)}}
+.scroll{overflow-x:auto}
+table.pt{width:100%;border-collapse:collapse;background:var(--card);border-radius:18px;overflow:hidden;font-size:16px}
+.pt th,.pt td{padding:12px 14px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+.pt th:first-child,.pt td:first-child{text-align:left;white-space:normal}
+.pt th{font-size:14px;color:var(--muted);font-weight:500;background:light-dark(#f3ecdd,#2a211b)}
+.pt td.b{color:var(--acc);font-weight:500}
+.note{font-size:15px;color:var(--muted);margin-top:10px}
+.uses{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.uses li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:16px}
+.uses li span:first-child{color:var(--muted)}
+.terms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:34px}
+@media(max-width:900px){.terms{grid-template-columns:minmax(0,1fr)}}
+.terms div{background:var(--card);border-radius:18px;padding:20px 22px}
+.terms h3{font-size:20px;font-weight:500;margin-bottom:8px}
+.terms ul{margin:0;padding-left:18px;color:var(--muted);font-size:16px}
+.terms li{margin:4px 0}
+/* order */
+.order{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start;margin-top:26px}
+@media(max-width:860px){.order{grid-template-columns:minmax(0,1fr)}}
+form{background:var(--card);border-radius:24px;padding:clamp(20px,3vw,32px);box-shadow:0 10px 40px light-dark(#5a3d2a14,#0006)}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+@media(max-width:480px){.row{grid-template-columns:minmax(0,1fr)}}
+label{display:block;font-size:14px;color:var(--muted);margin:14px 0 4px}
+input,textarea{font:inherit;font-size:16px;width:100%;min-height:48px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+.sum{position:sticky;top:84px;background:var(--night);color:var(--cream);border-radius:24px;padding:clamp(20px,3vw,32px);overflow:hidden}
+.sum::before{content:"";position:absolute;right:-80px;top:-80px;width:240px;height:240px;border-radius:50%;background:radial-gradient(#f4a84055,#f4a84000 70%);pointer-events:none}
+.sum h3{font-size:24px;margin-bottom:10px}
+.sum .ln{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #ffffff1f;font-size:16px}
+.sum .ln button{background:none;border:0;color:#cbbfa9;cursor:pointer;font:inherit;font-size:14px;padding:0 0 0 8px;text-decoration:underline}
+.sum .tot{display:flex;justify-content:space-between;font-size:30px;padding-top:14px}
+.sum .tot span:last-child{color:var(--flame)}
+.sum p{color:#cbbfa9;font-size:15px;margin:10px 0 0}
+.sum .empty{color:#cbbfa9;padding:10px 0}
+.badge{display:inline-block;background:var(--flame);color:#231a14;border-radius:99px;padding:2px 12px;font-size:14px;font-weight:500;margin-bottom:6px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.msg{font-size:15px;margin-top:10px;min-height:22px;color:var(--flame)}
+/* contact/footer */
+footer{background:var(--night);color:#d8ccb7}
+.fgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:32px;align-items:center}
+@media(max-width:760px){.fgrid{grid-template-columns:minmax(0,1fr)}}
+footer img{height:84px}
+.contacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+@media(max-width:760px){.contacts{grid-template-columns:minmax(0,1fr)}}
+.contacts a{display:block;text-decoration:none;border:1px solid #ffffff22;border-radius:16px;padding:14px 16px}
+.contacts a:hover{border-color:var(--flame)}
+.contacts small{display:block;color:#a99d88;font-size:14px}
+.contacts b{font-weight:500;color:var(--cream);overflow-wrap:anywhere}
+.copy{margin-top:28px;padding-top:18px;border-top:1px solid #ffffff1a;font-size:14px;color:#a99d88;display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap}
+.copy a{color:#d8ccb7}
+</style></head><body>
+<nav>
+ <a class="brand" href="#top" aria-label="H&amp;H Creations home"><img src="img/logo-light.png" alt="H&amp;H Creations"></a>
+ <div class="links"><a href="#shop">Shop</a><a href="#gallery">Gallery</a><a href="#bulk">Hotels &amp; bulk</a><a href="#contact">Contact</a><a class="cta" href="#order">Basket<span class="cnt" id="navCnt">0</span></a></div>
+</nav>
+
+<header class="hero" id="top">
+ <div class="txt rise">
+  <h1>Handmade candles that <em>glow</em> with character</h1>
+  <p>Peony and daisy flower candles, cement pot candles, scented glass candles and tealights, made by hand by H&amp;H Creations.</p>
+  <div class="btns"><a class="btn f" href="#shop">Shop the candles</a><a class="btn w" href="https://wa.me/94778627938" target="_blank" rel="noopener">Order on WhatsApp</a></div>
+  <div class="stats"><div><b>7</b><span>handmade designs</span></div><div><b>4</b><span>more coming soon</span></div><div><b>200+</b><span>bulk prices for hotels</span></div></div>
+ </div>
+ <div class="col" aria-label="Photos of H&amp;H Creations candles">
+  <div class="halo"></div>
+  <div class="arch"><img src="img/hero-peony-pillars.jpg" alt="Ribbed white pillar candles and three lit peony flower candles floating in a glass bowl"></div>
+  <div class="c c1 bob"><img src="img/pl-peony.jpg" alt="Pink and white peony flower candles"></div>
+  <div class="c c2 bob b"><img src="img/pl-mini-glass.jpg" alt="H&amp;H lavender scented mini glass candle"></div>
+  <div class="c c3 bob c"><img src="img/pl-cement-pot.jpg" alt="Ribbed cement pot candle"></div>
+  <div class="chip"><i></i><div><b>From Rs. 250</b><small>Order on WhatsApp</small></div></div>
+ </div>
+</header>
+
+<div class="strip"><div class="in">
+ <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3c3 4 4 7 0 11-4-4-3-7 0-11z"/><path d="M6 21h12M8 17h8"/></svg>Handmade candles</span>
+ <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21c-5-3-8-6-8-10a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 4-3 7-8 10z"/></svg>Custom scents for bulk orders</span>
+ <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>Delivered to your door</span>
+</div></div>
+
+<section class="band" id="shop">
+ <div class="in">
+  <h2>Our candles</h2>
+  <p class="lead">Add what you like to your basket, then send us the order on WhatsApp. Ordering 200 or more? Bulk prices apply automatically.</p>
+  <div class="shop" id="shopGrid"></div>
+  <h3 class="soonh">Coming soon</h3>
+  <div class="soon" id="soonGrid"></div>
+ </div>
+</section>
+
+<section class="band gal" id="gallery">
+ <div class="in">
+  <h2>From our workshop</h2>
+  <p class="lead">A few of the pieces we have made.</p>
+  <div class="mosaic">
+   <figure class="t"><img src="img/peony-cement-pots.jpg" alt="Pink peony candles in white ribbed cement pots" loading="lazy"><figcaption>Peony in cement pots</figcaption></figure>
+   <figure class="w"><img src="img/lotus-buddha-tray.jpg" alt="White lotus candle holder and small Buddha figure on an oval tray" loading="lazy"><figcaption>Lotus and Buddha tray set</figcaption></figure>
+   <figure class="t"><img src="img/tealights-colour.jpg" alt="A basket full of colourful tealight candles" loading="lazy"><figcaption>Coloured tealights</figcaption></figure>
+   <figure><img src="img/daisy-floating.jpg" alt="Daisy flower candles floating in a glass bowl" loading="lazy"><figcaption>Floating daisies</figcaption></figure>
+   <figure><img src="img/tealight-gift-boxes.jpg" alt="Tealights in kraft gift boxes with windows" loading="lazy"><figcaption>Gift boxes</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section class="band bulk" id="bulk">
+ <div class="in">
+  <h2>For hotels, spas and events</h2>
+  <p class="lead">Bulk supply for guest rooms, spa areas, lobbies, gift shops and weddings. Minimum bulk order is 200 units, and you can mix products.</p>
+  <div class="bgrid">
+   <div>
+    <div class="scroll"><table class="pt">
+     <thead><tr><th>Product (Rs.)</th><th>Retail</th><th>200+ units</th><th>500+ units</th></tr></thead>
+     <tbody id="ptBody"></tbody>
+    </table></div>
+    <div class="note">Prices per unit in Sri Lankan rupees. A tealight pack counts as one unit.</div>
+   </div>
+   <div>
+    <h3 style="font-size:24px;margin-bottom:10px">What we suggest</h3>
+    <ul class="uses">
+     <li><span>Guest rooms</span><span>Scented mini glass candle</span></li>
+     <li><span>Spa areas</span><span>Scented tealight candles</span></li>
+     <li><span>Lobby / lounge</span><span>Cement pot with peony flower</span></li>
+     <li><span>Gift shop resale</span><span>Peony or daisy flower candles</span></li>
+     <li><span>Events / weddings</span><span>Tealight candles (bulk packs)</span></li>
+    </ul>
+   </div>
+  </div>
+  <div class="terms">
+   <div><h3>Customisation</h3><ul><li>Custom scents such as rose, jasmine or lavender</li><li>Your hotel logo on cement pots (minimum 300 units)</li><li>Gift box packaging: Rs. 50 per box</li><li>Free customisation for 500+ units</li></ul></div>
+   <div><h3>Delivery and lead time</h3><ul><li>Samples: 3–5 days</li><li>Bulk orders: 10–14 days after confirmation</li><li>Free delivery in Colombo for orders over Rs. 10,000</li><li>Other areas: actual shipping + Rs. 500 handling</li></ul></div>
+   <div><h3>Payment (first bulk order)</h3><ul><li>50% advance to start production</li><li>50% before delivery</li><li>Bank transfer</li></ul></div>
+  </div>
+  <div class="acts" style="margin-top:26px"><a class="btn w" id="bulkWa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>Ask for a bulk quote</a><a class="btn d" href="mailto:hhcreations1117@gmail.com?subject=Bulk%20candle%20enquiry">Email us</a></div>
+ </div>
+</section>
+
+<section class="band" id="order">
+ <div class="in">
+  <h2>Your order</h2>
+  <p class="lead">Fill in your details and send the order to us on WhatsApp. We confirm it, send your invoice and deliver once paid by bank transfer.</p>
+  <div class="order">
+   <form id="f">
+    <div class="row">
+     <div><label for="oName">Your name</label><input id="oName" required autocomplete="name"></div>
+     <div><label for="oPhone">Phone / WhatsApp</label><input id="oPhone" required inputmode="tel" autocomplete="tel"></div>
+    </div>
+    <label for="oAddr">Delivery address</label><textarea id="oAddr" rows="2" required autocomplete="street-address"></textarea>
+    <label for="oNote">Note (optional)</label><textarea id="oNote" rows="2" placeholder="Preferred colours or scent, gift message, delivery day…"></textarea>
+   </form>
+   <aside class="sum">
+    <div id="tier"></div>
+    <h3>Basket</h3>
+    <div id="lines"></div>
+    <div class="tot"><span>Total</span><span id="sTot">Rs. 0</span></div>
+    <div class="acts">
+     <a class="btn w" id="wa" href="#" target="_blank" rel="noopener">Send order on WhatsApp</a>
+     <button class="btn o" type="button" id="copy">Copy order</button>
+    </div>
+    <div class="msg" id="msg" role="status"></div>
+    <p>Or message us on WhatsApp at +94 77 862 7938.</p>
+   </aside>
+  </div>
+ </div>
+</section>
+
+
+<footer class="band" id="contact">
+ <div class="in fgrid">
+  <div><img src="img/logo-light.png" alt="H&amp;H Creations"><p style="margin:14px 0 0">Handmade candles</p></div>
+  <div class="contacts">
+   <a href="https://wa.me/94778627938" target="_blank" rel="noopener"><small>WhatsApp</small><b>+94 77 862 7938</b></a>
+   <a href="mailto:hhcreations1117@gmail.com"><small>Email</small><b>hhcreations1117@gmail.com</b></a>
+   <a href="https://www.instagram.com/hh_creations01/" target="_blank" rel="noopener"><small>Instagram</small><b>@hh_creations01</b></a>
+  </div>
+ </div>
+ <div class="in copy"><span>© <span id="yr"></span> H&amp;H Creations · <a href="admin.html">Admin login</a></span><span>Website by Epoch IT, Matale · 076 843 7970</span></div>
+</footer>
+
+<script>
+{
+const WA='94778627938',DELIVERY=500,BULK1=200,BULK2=500;
+const $=id=>document.getElementById(id);
+const rs=n=>'Rs. '+Math.round(n).toLocaleString('en-LK');
+const P=[
+ {id:'peony',name:'Peony flower candle',d:'A layered peony bloom in wax. Lovely floating in a bowl of water.',img:'pl-peony.jpg',pos:'50% 50%',p:[400,360,340]},
+ {id:'potpeony',name:'Cement pot + peony flower',d:'A peony candle set in a ribbed cement pot. Made for lobbies and lounges.',img:'peony-cement-pots.jpg',pos:'50% 50%',p:[750,675,640]},
+ {id:'pot',name:'Cement pot candle',d:'A ribbed cement pot filled with candle wax. Simple and elegant.',img:'pl-cement-pot.jpg',pos:'50% 50%',p:[325,290,275]},
+ {id:'stea',name:'Scented tealight candle (10-pack)',d:'Ten scented tealights, perfect for spas and calm evenings.',img:'pl-tealights.jpg',pos:'50% 50%',p:[600,540,510]},
+ {id:'tea',name:'Tealight candle (10-pack)',d:'Ten tealights for events, prayers and weddings.',img:'tealights-colour.jpg',pos:'50% 60%',p:[500,450,425]},
+ {id:'glass',name:'Scented mini glass candle',d:'A scented candle in a small glass. Ideal for guest rooms.',img:'pl-mini-glass.jpg',pos:'50% 50%',p:[600,540,510]},
+ {id:'daisy',name:'Daisy flower candle',d:'Bright daisy candles in many colours. They float too.',img:'daisy-floating.jpg',pos:'50% 50%',p:[250,225,210]}
+];
+const cart={};
+const units=()=>Object.values(cart).reduce((a,b)=>a+b,0);
+const tierOf=u=>u>=BULK2?2:u>=BULK1?1:0;
+
+$('shopGrid').innerHTML=P.map(p=>`<article class="pc" data-id="${p.id}">
+ <div class="ph"><img src="img/${p.img}" alt="${p.name}" loading="lazy" style="object-position:${p.pos}"></div>
+ <div class="bd">${p.tag?`<span class="tag">${p.tag}</span>`:''}<h3>${p.name}</h3><p>${p.d}</p>
+ <div class="pr"><span class="amt">${rs(p.p[0])}</span>
+ <span class="step"><button type="button" data-a="-" aria-label="Remove one ${p.name}">−</button><output id="q_${p.id}" aria-live="polite">0</output><button type="button" data-a="+" aria-label="Add one ${p.name}">+</button></span></div></div></article>`).join('');
+const S=[['Mini bubble candle',250,'soon-bubble.jpg'],['Mini jar candle',250,'soon-jar.jpg'],['Mini Christmas candle',450,'soon-christmas.jpg'],['Succulent tealight candle',100,'soon-succulent.jpg']];
+$('soonGrid').innerHTML=S.map(([n,pr,im])=>`<article class="sc"><span class="rb">Coming soon</span><img src="img/${im}" alt="${n}" loading="lazy"><div class="bd"><h4>${n}</h4><span class="amt">${rs(pr)}</span></div></article>`).join('');
+$('ptBody').innerHTML=P.map(p=>`<tr><td>${p.name}</td><td>${p.p[0]}</td><td class="b">${p.p[1]}</td><td class="b">${p.p[2]}</td></tr>`).join('');
+
+$('shopGrid').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const id=b.closest('.pc').dataset.id;set(id,(cart[id]||0)+(b.dataset.a==='+'?1:-1))});
+$('lines').addEventListener('click',e=>{const id=e.target.dataset.rm;if(id)set(id,0)});
+function set(id,n){n=Math.max(0,n);if(n)cart[id]=n;else delete cart[id];draw();snap()}
+const FIELDS=['oName','oPhone','oAddr','oNote'];
+function snap(){}
+
+function totals(){const u=units(),t=tierOf(u);let sub=0;const L=[];
+ for(const p of P)if(cart[p.id]){const v=cart[p.id]*p.p[t];sub+=v;L.push([p,cart[p.id],p.p[t],v])}
+ return{u,t,sub,L,del:t?null:(u?DELIVERY:0)}}
+function draw(){
+ const T=totals();
+ for(const p of P)$('q_'+p.id).textContent=cart[p.id]||0;
+ $('navCnt').textContent=T.u;
+ $('tier').innerHTML=T.t?`<span class="badge">Bulk price ${T.t===2?'500+':'200+'} applied</span>`:(T.u?`<p style="margin:0 0 8px">${BULK1-T.u} more units for bulk prices.</p>`:'');
+ $('lines').innerHTML=T.L.length?T.L.map(([p,n,pr,v])=>`<div class="ln"><span>${n} × ${p.name}<button type="button" data-rm="${p.id}" aria-label="Remove ${p.name}">remove</button></span><span>${rs(v)}</span></div>`).join('')+
+  `<div class="ln"><span>Delivery</span><span>${T.t?'Quoted for your area':rs(T.del)}</span></div>`
+  :`<div class="empty">Your basket is empty. Add candles from the shop above.</div>`;
+ $('sTot').textContent=rs(T.sub+(T.del||0))+(T.t?' + delivery':'');
+ $('wa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(message());
+}
+function message(){const T=totals();
+ const L=['Hello H&H Creations, I would like to order:',''];
+ for(const[p,n,pr,v]of T.L)L.push(`${n} × ${p.name} @ ${rs(pr)} = ${rs(v)}`);
+ if(T.t)L.push('','Bulk price ('+(T.t===2?'500+':'200+')+' units) applied. Please quote delivery.');else L.push('Delivery = '+rs(T.del));
+ L.push('Total = '+rs(T.sub+(T.del||0))+(T.t?' + delivery':''),'','Name: '+$('oName').value.trim(),'Phone: '+$('oPhone').value.trim(),'Address: '+$('oAddr').value.trim().replace(/\s*\n\s*/g,', '));
+ if($('oNote').value.trim())L.push('Note: '+$('oNote').value.trim());
+ return L.join('\n')}
+function check(){
+ if(!units()){$('msg').textContent='Add at least one candle to your basket.';location.hash='shop';return false}
+ for(const id of['oName','oPhone','oAddr'])if(!$(id).value.trim()){$('msg').textContent='Please add your '+$(id).labels[0].textContent.toLowerCase()+'.';$(id).focus();return false}
+ $('msg').textContent='';return true}
+$('f').addEventListener('input',()=>{draw();snap()});$('f').addEventListener('submit',e=>e.preventDefault());
+$('wa').addEventListener('click',e=>{if(!check())e.preventDefault()});
+$('copy').onclick=async()=>{if(!check())return;try{await navigator.clipboard.writeText(message());$('msg').textContent='Copied. Paste it into a WhatsApp chat with us.'}catch(e){$('msg').textContent='Copy was blocked. Use the WhatsApp button instead.'}};
+$('bulkWa').href='https://wa.me/'+WA+'?text='+encodeURIComponent('Hello H&H Creations, I would like a bulk candle quote for our business.');
+$('yr').textContent=new Date().getFullYear();
+function start(d){Object.assign(cart,d?.cart||{});for(const i of FIELDS)if(d?.f?.[i])$(i).value=d.f[i];draw()}
+start({});
+}
+</script>
+</body></html>
