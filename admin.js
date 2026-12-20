@@ -248,7 +248,7 @@ function drawProducts(){
  $('pList').innerHTML=products.length?products.map(p=>`<article class="pcard ${p.active?'':'off'}" data-id="${esc(p.id)}">
   <div class="im">${p.image_url?`<img src="${esc(p.image_url)}" alt="" loading="lazy" style="object-position:${esc(p.image_pos)}">`:''}${p.tag?`<span class="tg">${esc(p.tag)}</span>`:''}${p.active?'':'<span class="hid">Hidden</span>'}</div>
   <div class="bd"><h3>${esc(p.name)}</h3>
-   <div class="pr"><b>${rs0(p.price)}</b> · 200+: ${p.bulk200==null?'ask':rs0(p.bulk200)} · 500+: ${p.bulk500==null?'ask':rs0(p.bulk500)}</div>
+   <div class="pr">${(d=>d?`<b class="now">${rs0(d.now)}</b> <s>${rs0(p.price)}</s> <span class="offtag">${esc(d.label)}</span>`:`<b>${rs0(p.price)}</b>`)(dealOf(p))}</div>
    <div class="acts"><button class="btn sm" data-a="edit">Edit</button><button class="btn sm" data-a="vis">${p.active?'Hide':'Show'}</button></div></div></article>`).join('')
   :'<div class="empty">No products yet.</div>';
 }
@@ -322,17 +322,38 @@ $('pDel').onclick=async()=>{
 };
 
 // ================= offers =================
+// the offer a customer sees on this product's card (same rule as the website)
+function dealOf(p){
+ let best=null;
+ for(const o of offers){
+  if(!offerOn(o)||o.code||+o.min_total>+p.price)continue;
+  if(o.product_id?o.product_id!==p.id:o.kind!=='percent')continue;
+  const off=o.kind==='percent'?Math.round(p.price*o.value/100):Math.min(+o.value,+p.price);
+  if(!best||off>best.off)best={off,now:p.price-off,label:o.kind==='percent'?(+o.value)+'% off':rs0(off)+' off'};
+ }
+ return best}
 const offerOn=o=>o.active&&(!o.starts_on||o.starts_on<=today())&&(!o.ends_on||o.ends_on>=today());
+function offerState(o){
+ if(!o.active)return['Off','st-off'];
+ if(o.starts_on&&o.starts_on>today())return['Scheduled','st-sched'];
+ if(o.ends_on&&o.ends_on<today())return['Ended','st-off'];
+ return['Live','st-live']}
+function offerPrice(o){ // what the customer pays, for an offer on one candle
+ const p=o.product_id&&products.find(x=>x.id===o.product_id);if(!p)return'';
+ const off=o.kind==='percent'?Math.round(p.price*o.value/100):Math.min(+o.value,+p.price);
+ return `<small>${rs0(p.price)} → <b>${rs0(p.price-off)}</b></small>`}
 function drawOffers(){
- $('fList').innerHTML=offers.length?offers.map(o=>{
-  const pn=o.product_id?products.find(p=>p.id===o.product_id)?.name:null;
-  const state=!o.active?'Paused':o.ends_on&&o.ends_on<today()?'Ended':o.starts_on&&o.starts_on>today()?'Starts '+fdate(o.starts_on):'Running';
-  return `<div class="offer ${offerOn(o)?'':'off'}" data-id="${o.id}">
-  <div class="big">${o.kind==='percent'?(+o.value)+'%':rs0(o.value)}</div>
-  <div class="tx"><b>${esc(o.title)}</b> ${o.code?`<span class="code">${esc(o.code)}</span>`:'<small style="display:inline">· automatic</small>'}
-   <small>${pn?'On '+esc(pn):'On the whole order'}${+o.min_total?' · orders over '+rs0(o.min_total):''}${o.ends_on?' · until '+fdate(o.ends_on):''} · <b>${state}</b></small></div>
-  <button class="btn sm" data-a="toggle">${o.active?'Pause':'Run'}</button><button class="btn sm" data-a="edit">Edit</button></div>`}).join('')
-  :'<div class="empty">No offers yet. Press “Add offer” to make a discount for your customers.</div>';
+ $('fList').innerHTML=offers.length?`<table class="list otable"><thead><tr><th>Offer</th><th class="r">Discount</th><th>Applies to</th><th>Code</th><th>Dates</th><th>Status</th><th></th></tr></thead><tbody>${offers.map(o=>{
+  const pn=o.product_id?products.find(p=>p.id===o.product_id)?.name:null;const [st,cls]=offerState(o);
+  return `<tr data-id="${o.id}">
+   <td><b>${esc(o.title)}</b>${o.description?`<small>${esc(o.description)}</small>`:''}</td>
+   <td class="r"><b class="disc">${o.kind==='percent'?(+o.value)+'%':rs0(o.value)}</b><small>${o.kind==='percent'?'off':o.product_id?'off each':'off the order'}</small></td>
+   <td>${pn?esc(pn)+offerPrice(o):o.kind==='percent'?'Every candle':'Whole order'}${+o.min_total?`<small>When they spend ${rs0(o.min_total)}+</small>`:''}</td>
+   <td>${o.code?`<span class="code">${esc(o.code)}</span>`:'<small>None: shown on the website</small>'}</td>
+   <td><small>${o.starts_on||o.ends_on?(o.starts_on?fdate(o.starts_on):'Now')+' to '+(o.ends_on?fdate(o.ends_on):'no end'):'No end date'}</small></td>
+   <td><span class="pill ${cls}">${st}</span></td>
+   <td class="r"><button class="btn sm" data-a="toggle">${o.active?'Turn off':'Turn on'}</button> <button class="btn sm" data-a="edit">Edit</button></td></tr>`}).join('')}</tbody></table>`
+  :'<div class="empty">No offers yet. Press “Create offer” to run a sale on one candle, every candle, or the whole order.</div>';
 }
 async function loadOffers(){
  const {data,error}=await sb.from('offers').select('*').order('created_at',{ascending:false});
@@ -346,16 +367,23 @@ function openOffer(o){
  $('fProd').innerHTML='<option value="">Whole order</option>'+products.map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('');
  $('fName').value=o?.title||'';$('fDesc').value=o?.description||'';$('fKind').value=o?.kind||'percent';$('fValue').value=o?.value??'';
  $('fMin').value=o?.min_total??0;$('fProd').value=o?.product_id||'';$('fCode').value=o?.code||'';$('fActive').checked=o?o.active:true;
- $('fStart').value=o?.starts_on||'';$('fEnd').value=o?.ends_on||'';$('fErr').textContent='';$('fDel').hidden=!o;
+ $('fStart').value=o?.starts_on||'';$('fEnd').value=o?.ends_on||'';$('fErr').textContent='';$('fDel').hidden=!o;fPreview();
  $('fDlg').showModal();
 }
 $('fAdd').onclick=()=>openOffer(null);
+function fPreview(){
+ const p=products.find(x=>x.id===$('fProd').value),v=+$('fValue').value,k=$('fKind').value;
+ if(!v){$('fPreview').textContent='';return}
+ if(p){const off=k==='percent'?Math.round(p.price*v/100):Math.min(v,+p.price);$('fPreview').textContent='Customers pay '+rs0(p.price-off)+' instead of '+rs0(p.price)+' for each one.'}
+ else $('fPreview').textContent=k==='percent'?v+'% off every candle in the basket.':rs0(v)+' off the whole order, once.';
+}
+for(const id of['fKind','fValue','fProd'])$(id).addEventListener('input',fPreview);
 $('fCancel').onclick=()=>$('fDlg').close();
 $('fCode').oninput=()=>{$('fCode').value=$('fCode').value.toUpperCase().replace(/[^A-Z0-9_-]/g,'')};
 $('fList').addEventListener('click',async e=>{
- const b=e.target.closest('button');if(!b)return;const o=offers.find(x=>x.id===b.closest('.offer').dataset.id);if(!o)return;
+ const b=e.target.closest('button');if(!b)return;const o=offers.find(x=>x.id===b.closest('tr').dataset.id);if(!o)return;
  if(b.dataset.a==='edit')openOffer(o);
- if(b.dataset.a==='toggle'){const {error}=await sb.from('offers').update({active:!o.active}).eq('id',o.id);if(error)return toast('Could not update: '+error.message);o.active=!o.active;drawOffers();toast(o.active?'Offer running':'Offer paused')}
+ if(b.dataset.a==='toggle'){const {error}=await sb.from('offers').update({active:!o.active}).eq('id',o.id);if(error)return toast('Could not update: '+error.message);o.active=!o.active;drawOffers();toast(o.active?'Offer turned on':'Offer turned off')}
 });
 $('fForm').addEventListener('submit',async e=>{
  e.preventDefault();$('fErr').textContent='';

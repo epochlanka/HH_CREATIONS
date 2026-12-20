@@ -179,3 +179,16 @@ table.list{width:100%;border-collapse:collapse;background:var(--panel);border-ra
 .paper .ty{text-align:center;margin-top:22px;letter-spacing:.25em;font-size:11px;color:#6b6658}
 .stamp{display:inline-block;border:2px solid #2f7d4f;color:#2f7d4f;padding:2px 10px;font-weight:600;letter-spacing:.15em;font-size:12px;border-radius:4px;margin-top:6px}
 .stamp.un{border-color:#b8571b;color:#b8571b}
+
+/* offers table + offer prices */
+.otable td small{display:block;color:var(--muted);font-size:13px}
+.otable .disc{font-size:20px;color:var(--acc)}
+.otable td{vertical-align:top}
+.pill.st-live{color:#fff;background:var(--ok);border-color:var(--ok)}
+.pill.st-sched{color:#2a6fb0}
+.pill.st-off{color:var(--muted)}
+.pcard .pr .now{color:#c0392b}
+.pcard .pr s{font-size:13px}
+.offtag{background:#c0392b;color:#fff;border-radius:99px;font-size:12px;padding:1px 8px;white-space:nowrap}
+#fPreview{display:block;margin-top:4px;color:var(--acc);font-size:13px;min-height:18px}
+@media(max-width:760px){.otable td.r{text-align:left}}

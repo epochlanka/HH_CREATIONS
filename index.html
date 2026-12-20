@@ -144,7 +144,18 @@ input,textarea{font:inherit;font-size:16px;width:100%;min-height:48px;padding:10
 .sum .empty{color:#cbbfa9;padding:10px 0}
 .badge{display:inline-block;background:var(--flame);color:#231a14;border-radius:99px;padding:2px 12px;font-size:14px;font-weight:500;margin-bottom:6px}
 .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-.offers{display:grid;gap:12px;margin-top:24px}
+.sale{background:var(--night);color:var(--cream)}
+.sale h2{color:var(--cream)}.sale .lead{color:#d8ccb7}
+.eyebrow{display:inline-block;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--flame);margin-bottom:8px}
+.deals{display:grid;gap:12px;margin:22px 0 4px}
+.sale .shop{margin-top:22px}
+.pc .ph{position:relative}
+.off-badge{position:absolute;top:12px;left:12px;background:#c0392b;color:#fff;font-weight:600;font-size:15px;border-radius:99px;padding:4px 12px;box-shadow:0 4px 12px #0003}
+.pc .was{font-size:16px;color:var(--muted);margin-left:6px;font-weight:300}
+.pc .amt.now{color:#c0392b;font-weight:400}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.sale .of{background:#2e2219}
+.pc .ofl{font-size:14px;color:#c0392b;font-weight:500}
 .of{background:var(--night);color:var(--cream);border-radius:18px;padding:14px 20px;display:flex;gap:6px 16px;flex-wrap:wrap;align-items:baseline;border-left:6px solid var(--flame)}
 .of b{font-size:19px;font-weight:500;color:var(--flame)}
 .of span{color:#d8ccb7;font-size:16px}
@@ -172,7 +183,7 @@ footer img{height:84px}
 </style></head><body>
 <nav>
  <a class="brand" href="#top" aria-label="H&amp;H Creations home"><img src="img/logo-light.png" alt="H&amp;H Creations"></a>
- <div class="links"><a href="#shop">Shop</a><a href="#gallery">Gallery</a><a href="#bulk">Hotels &amp; bulk</a><a href="#contact">Contact</a><a class="cta" href="#order">Basket<span class="cnt" id="navCnt">0</span></a></div>
+ <div class="links"><a href="#offers" id="navOffers" hidden>Offers</a><a href="#shop">Shop</a><a href="#gallery">Gallery</a><a href="#bulk">Hotels &amp; bulk</a><a href="#contact">Contact</a><a class="cta" href="#order">Basket<span class="cnt" id="navCnt">0</span></a></div>
 </nav>
 
 <header class="hero" id="top">
@@ -198,11 +209,20 @@ footer img{height:84px}
  <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>Delivered to your door</span>
 </div></div>
 
+<section class="band sale" id="offers" hidden>
+ <div class="in">
+  <span class="eyebrow">Limited time</span>
+  <h2>On offer now</h2>
+  <p class="lead">Offer prices are already taken off below and in your basket.</p>
+  <div class="deals" id="deals"></div>
+  <div class="shop" id="saleGrid"></div>
+ </div>
+</section>
+
 <section class="band" id="shop">
  <div class="in">
   <h2>Our candles</h2>
   <p class="lead">Add what you like to your basket and place your order. We confirm it on WhatsApp. Ordering 200 or more? Bulk prices apply automatically.</p>
-  <div class="offers" id="offers" hidden></div>
   <div class="shop" id="shopGrid"></div>
  </div>
 </section>
@@ -332,35 +352,57 @@ const units=()=>Object.values(cart).reduce((a,b)=>a+b,0);
 const tierOf=u=>u>=BULK2?2:u>=BULK1?1:0;
 const key=()=>JSON.stringify(Object.entries(cart).sort())+'|'+code;
 
+let OF=[];
+// best offer shown on a product card: offers on this candle, or percent off the whole shop (no minimum order)
+function dealFor(p){
+ let best=null;
+ for(const o of OF){
+  if(+o.min_total>p.p[0])continue; // a minimum that one of this candle already meets still counts
+  if(o.product_id?o.product_id!==p.id:o.kind!=='percent')continue;
+  const off=o.kind==='percent'?Math.round(p.p[0]*o.value/100):Math.min(+o.value,p.p[0]);
+  if(!best||off>best.off)best={off,now:p.p[0]-off,title:o.title,label:o.kind==='percent'?(+o.value)+'% off':'Save '+rs(off)};
+ }
+ return best}
+const card=p=>{const d=dealFor(p);return `<article class="pc" data-id="${esc(p.id)}">
+ <div class="ph"><img src="${esc(imgSrc(p.img))}" alt="${esc(p.name)}" loading="lazy" style="object-position:${esc(p.pos)}">${d?`<span class="off-badge">${esc(d.label)}</span>`:''}</div>
+ <div class="bd">${p.tag?`<span class="tag">${esc(p.tag)}</span>`:''}<h3>${esc(p.name)}</h3>${d?`<span class="ofl">${esc(d.title)}</span>`:''}<p>${esc(p.d)}</p>
+ <div class="pr"><span>${d?`<span class="amt now">${rs(d.now)}</span><s class="was"><span class="sr">Was </span>${rs(p.p[0])}</s>`:`<span class="amt">${rs(p.p[0])}</span>`}</span>
+ <span class="step"><button type="button" data-a="-" aria-label="Remove one ${esc(p.name)}">−</button><output class="q" data-q="${esc(p.id)}" aria-live="polite">0</output><button type="button" data-a="+" aria-label="Add one ${esc(p.name)}">+</button></span></div></div></article>`};
 function renderShop(){
- $('shopGrid').innerHTML=P.map(p=>`<article class="pc" data-id="${esc(p.id)}">
- <div class="ph"><img src="${esc(imgSrc(p.img))}" alt="${esc(p.name)}" loading="lazy" style="object-position:${esc(p.pos)}"></div>
- <div class="bd">${p.tag?`<span class="tag">${esc(p.tag)}</span>`:''}<h3>${esc(p.name)}</h3><p>${esc(p.d)}</p>
- <div class="pr"><span class="amt">${rs(p.p[0])}</span>
- <span class="step"><button type="button" data-a="-" aria-label="Remove one ${esc(p.name)}">−</button><output id="q_${esc(p.id)}" aria-live="polite">0</output><button type="button" data-a="+" aria-label="Add one ${esc(p.name)}">+</button></span></div></div></article>`).join('');
+ $('shopGrid').innerHTML=P.map(card).join('');
+ const onSale=P.filter(dealFor);
+ const deals=OF.filter(o=>(!o.product_id&&o.kind==='amount')||(+o.min_total>0&&!P.some(p=>dealFor(p)?.title===o.title)));
+ const pn=id=>P.find(p=>p.id===id)?.name;
+ $('saleGrid').innerHTML=onSale.map(card).join('');
+ $('deals').innerHTML=deals.map(o=>`<div class="of"><b>${o.kind==='percent'?(+o.value)+'% off':rs(o.value)+' off'}</b><span>${esc(o.title)}${o.description?': '+esc(o.description):''}${o.product_id&&pn(o.product_id)?' · on '+esc(pn(o.product_id)):''}${+o.min_total?' · when you spend '+rs(o.min_total)+' or more':''}. Taken off in your basket.</span></div>`).join('');
+ const any=onSale.length+deals.length>0;
+ $('offers').hidden=!any;$('navOffers').hidden=!any;
  $('ptBody').innerHTML=P.map(p=>`<tr><td>${esc(p.name)}</td><td>${p.p[0]}</td>${p.nb?'<td colspan="2">Ask us</td>':`<td class="b">${p.p[1]}</td><td class="b">${p.p[2]}</td>`}</tr>`).join('');
  $('nDesigns')&&($('nDesigns').textContent=P.length);
  const lo=Math.min(...P.map(p=>p.p[0]));if(isFinite(lo)){$('loPrice')&&($('loPrice').textContent=rs(lo));$('chipFrom')&&($('chipFrom').textContent='From '+rs(lo))}
 }
-function renderOffers(list){
- const el=$('offers');
- if(!list.length){el.hidden=true;return}
- const pn=id=>P.find(p=>p.id===id)?.name;
- el.innerHTML=list.map(o=>`<div class="of"><b>${esc(o.title)}</b><span>${esc(o.description||'')}${o.product_id&&pn(o.product_id)?' On '+esc(pn(o.product_id))+'.':''}${+o.min_total?' On orders over '+rs(o.min_total)+'.':''} Applied automatically in your basket.</span></div>`).join('');
- el.hidden=false;
-}
 
-$('shopGrid').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const id=b.closest('.pc').dataset.id;set(id,(cart[id]||0)+(b.dataset.a==='+'?1:-1))});
+for(const g of['shopGrid','saleGrid'])$(g).addEventListener('click',e=>{const b=e.target.closest('.step button');if(!b)return;const id=b.closest('.pc').dataset.id;set(id,(cart[id]||0)+(b.dataset.a==='+'?1:-1))});
 $('lines').addEventListener('click',e=>{const id=e.target.dataset.rm;if(id)set(id,0)});
 function set(id,n){n=Math.max(0,Math.min(5000,n));if(n)cart[id]=n;else delete cart[id];draw();requestQuote()}
 
 function localTotals(){const u=units(),t=tierOf(u);let sub=0;const L=[];
  for(const p of P)if(cart[p.id]){const v=cart[p.id]*p.p[t];sub+=v;L.push({id:p.id,name:p.name,qty:cart[p.id],price:p.p[t],amount:v})}
+ // same rules as the database: best offer per line, or a whole-order rupee offer if it saves more
+ let flat=0,flatT=null,lineSum=0;const titles=new Set();
+ const ok=OF.filter(o=>sub>=+o.min_total);
+ for(const o of ok)if(!o.product_id&&o.kind==='amount'&&Math.min(+o.value,sub)>flat){flat=Math.min(+o.value,sub);flatT=o.title}
+ for(const l of L){let b=0,bt=null;
+  for(const o of ok){if(!o.product_id&&o.kind==='amount')continue;if(o.product_id&&o.product_id!==l.id)continue;
+   const d=o.kind==='percent'?Math.round(l.amount*o.value/100):Math.min(+o.value,l.price)*l.qty;if(d>b){b=d;bt=o.title}}
+  if(b){l.discount=b;lineSum+=b;titles.add(bt)}}
+ let disc=0,offer=null;
+ if(flat>lineSum){disc=flat;offer=flatT;L.forEach(l=>delete l.discount)}else if(lineSum){disc=lineSum;offer=[...titles].join(' + ')}
  const del=t?null:(u?DELIVERY:0);
- return{units:u,tier:t,subtotal:sub,lines:L,discount:0,offer:null,delivery:del,total:sub+(del||0),live:false}}
+ return{units:u,tier:t,subtotal:sub,lines:L,discount:disc,offer,delivery:del,total:sub-disc+(del||0),live:false}}
 function totals(){
  if(Q&&quoteKey===key())return{units:Q.units,tier:Q.tier,subtotal:+Q.subtotal,discount:+Q.discount,offer:Q.offer,delivery:Q.delivery==null?null:+Q.delivery,total:+Q.total,
-  lines:Q.lines.map(l=>({id:l.product_id,name:l.name,qty:l.qty,price:+l.price,amount:+l.amount})),live:true,code_ok:Q.code_ok};
+  lines:Q.lines.map(l=>({id:l.product_id,name:l.name,qty:l.qty,price:+l.price,amount:+l.amount,discount:+l.discount||0})),live:true,code_ok:Q.code_ok};
  return localTotals()}
 
 let qt;
@@ -377,7 +419,7 @@ function requestQuote(){
 
 function draw(){
  const T=totals();
- for(const p of P){const o=$('q_'+p.id);if(o)o.textContent=cart[p.id]||0}
+ for(const o of document.querySelectorAll('output.q'))o.textContent=cart[o.dataset.q]||0;
  $('navCnt').textContent=T.units;
  $('tier').innerHTML=T.tier?`<span class="badge">Bulk price ${T.tier===2?'500+':'200+'} applied</span>`:(T.units?`<p style="margin:0 0 8px">${BULK1-T.units} more units for bulk prices.</p>`:'');
  $('lines').innerHTML=T.lines.length?T.lines.map(l=>`<div class="ln"><span>${l.qty} × ${esc(l.name)}<button type="button" data-rm="${esc(l.id)}" aria-label="Remove ${esc(l.name)}">remove</button></span><span>${rs(l.amount)}</span></div>`).join('')+
@@ -437,8 +479,11 @@ if(sb){
   if(error||!data?.length)return;
   P=data.map(fromDb);
   for(const k in cart)if(!P.some(p=>p.id===k))delete cart[k];
+  sb.from('offers').select('title,description,kind,value,product_id,min_total').then(({data})=>{
+   OF=(data||[]).filter(o=>!o.product_id||P.some(p=>p.id===o.product_id));
+   renderShop();draw();requestQuote();
+  });
   renderShop();draw();requestQuote();
-  sb.from('offers').select('title,description,product_id,min_total').then(({data})=>renderOffers(data||[]));
  });
 }
 }

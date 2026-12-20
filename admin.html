@@ -116,8 +116,8 @@
 
   <!-- offers -->
   <section class="view" id="v-offers" hidden>
-   <header class="vh"><h1>Offers</h1><button class="btn pri" id="fAdd">+ Add offer</button></header>
-   <p class="hint">Offers without a code show on the website and apply by themselves. Offers with a code stay hidden until a customer types the code, so share those on Instagram or WhatsApp. When several offers fit a basket, the customer gets the biggest one.</p>
+   <header class="vh"><h1>Offers</h1><button class="btn pri" id="fAdd">+ Create offer</button></header>
+   <p class="hint">Offers without a code show on product cards (new price, old price crossed out, “% off” badge) and in the “On offer now” section of the website, and are taken off in the basket. Offers with a code stay hidden until a customer types the code. If two offers cover the same candle, the bigger one wins.</p>
    <div id="fList"></div>
   </section>
 
@@ -179,7 +179,7 @@
    <div><label for="fMin">Minimum order (Rs.)</label><input id="fMin" type="number" min="0" step="100" value="0"></div>
   </div>
   <div class="row3">
-   <div><label for="fProd">Applies to</label><select id="fProd"></select></div>
+   <div><label for="fProd">Applies to</label><select id="fProd"></select><small id="fPreview"></small></div>
    <div><label for="fCode">Code (optional)</label><input id="fCode" maxlength="20" placeholder="Leave empty for automatic"></div>
    <div><label class="chk"><input id="fActive" type="checkbox" checked> Running</label></div>
   </div>
