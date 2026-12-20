@@ -96,15 +96,6 @@ nav .cnt{display:inline-grid;place-items:center;min-width:22px;height:22px;borde
 .sc .amt{font-size:20px;font-weight:300;white-space:nowrap}
 .sc .rb{position:absolute;top:12px;left:12px;background:#b3262e;color:#fff;font-size:13px;font-weight:500;border-radius:99px;padding:3px 12px}
 @media(prefers-reduced-motion:reduce){.pc .ph img{transition:none}html{scroll-behavior:auto}}
-/* gallery */
-.gal{background:var(--night);color:var(--cream)}
-.gal .lead{color:#cbbfa9}
-.mosaic{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(150px,18vw,240px);gap:14px;margin-top:30px}
-.mosaic figure{margin:0;border-radius:18px;overflow:hidden;position:relative}
-.mosaic img{width:100%;height:100%;object-fit:cover}
-.mosaic figcaption{position:absolute;left:0;right:0;bottom:0;padding:24px 14px 10px;background:linear-gradient(#0000,#000a);font-size:15px}
-.mosaic .t{grid-row:span 2}.mosaic .w{grid-column:span 2}
-@media(max-width:760px){.mosaic{grid-template-columns:repeat(2,minmax(0,1fr))}.mosaic .w{grid-column:span 2}}
 /* bulk */
 .bulk{background:var(--paper)}
 .bgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:30px;align-items:start}
@@ -204,7 +195,7 @@ footer img{height:84px}
 </style></head><body>
 <nav>
  <a class="brand" href="#top" aria-label="H&amp;H Creations home"><img src="img/logo-light.png" alt="H&amp;H Creations"></a>
- <div class="links"><a href="#offers" id="navOffers" hidden>Offers</a><a href="#shop">Shop</a><a href="#gallery">Gallery</a><a href="#reviews">Reviews</a><a href="#bulk">Hotels &amp; bulk</a><a href="#contact">Contact</a><a class="cta" href="#order">Basket<span class="cnt" id="navCnt">0</span></a></div>
+ <div class="links"><a href="#offers" id="navOffers" hidden>Offers</a><a href="#shop">Shop</a><a href="#reviews">Reviews</a><a href="#bulk">Hotels &amp; bulk</a><a href="#contact">Contact</a><a class="cta" href="#order">Basket<span class="cnt" id="navCnt">0</span></a></div>
 </nav>
 
 <header class="hero" id="top">
@@ -245,20 +236,6 @@ footer img{height:84px}
   <h2>Our candles</h2>
   <p class="lead">Add what you like to your basket and place your order. We confirm it on WhatsApp. Ordering 200 or more? Bulk prices apply automatically.</p>
   <div class="shop" id="shopGrid"></div>
- </div>
-</section>
-
-<section class="band gal" id="gallery">
- <div class="in">
-  <h2>From our workshop</h2>
-  <p class="lead">A few of the pieces we have made.</p>
-  <div class="mosaic">
-   <figure class="t"><img src="img/peony-cement-pots.jpg" alt="Pink peony candles in white ribbed cement pots" loading="lazy"><figcaption>Peony in cement pots</figcaption></figure>
-   <figure class="w"><img src="img/lotus-buddha-tray.jpg" alt="White lotus candle holder and small Buddha figure on an oval tray" loading="lazy"><figcaption>Lotus and Buddha tray set</figcaption></figure>
-   <figure class="t"><img src="img/tealights-colour.jpg" alt="A basket full of colourful tealight candles" loading="lazy"><figcaption>Coloured tealights</figcaption></figure>
-   <figure><img src="img/daisy-floating.jpg" alt="Daisy flower candles floating in a glass bowl" loading="lazy"><figcaption>Floating daisies</figcaption></figure>
-   <figure><img src="img/tealight-gift-boxes.jpg" alt="Tealights in kraft gift boxes with windows" loading="lazy"><figcaption>Gift boxes</figcaption></figure>
-  </div>
  </div>
 </section>
 
