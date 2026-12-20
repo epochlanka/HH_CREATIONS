@@ -417,10 +417,11 @@ function drawReviews(){
  const rows=reviews.filter(r=>rFilter==='all'||(rFilter==='pending'?!r.approved:r.approved));
  $('rList').innerHTML=rows.length?rows.map(r=>{const p=r.product_id&&products.find(x=>x.id===r.product_id);
   return `<article class="rv ${r.approved?'':'is-new'}" data-id="${r.id}">
-   <div class="rv-top"><span class="rstars">${stars(r.rating)}</span><span class="pill ${r.approved?'st-live':'new'}">${r.approved?'On website':'Waiting'}</span></div>
-   <blockquote>${esc(r.comment)}</blockquote>
-   <small><b>${esc(r.name)}</b>${p?' · '+esc(p.name):''} · ${esc(ftime(r.created_at))}</small>
-   <div class="acts">${r.approved?'<button class="btn sm" data-a="hide">Hide from website</button>':'<button class="btn sm pri" data-a="ok">Approve</button>'}<button class="btn sm danger" data-a="del">Delete</button></div></article>`}).join('')
+   <div class="rv-top"><span class="rstars">${stars(r.rating)}</span>${r.verified?`<span class="pill st-live" title="Matched order ${esc(r.order_no||'')} and its phone number">✓ Verified buyer · ${esc(r.order_no||'')}</span>`:''}<span class="sp"></span><span class="pill ${r.approved?'st-live':'new'}">${r.approved?'On website':'Waiting'}</span></div>
+   <div class="rv-body">${r.photo_url?`<a class="rv-ph" href="${esc(r.photo_url)}" target="_blank" rel="noopener" title="Open the photo"><img src="${esc(r.photo_url)}" alt="Candle photo from ${esc(r.name)}" loading="lazy"></a>`:''}
+    <div><blockquote>${esc(r.comment)}</blockquote>
+    <small><b>${esc(r.name)}</b>${p?' · '+esc(p.name):''} · ${esc(ftime(r.created_at))}</small></div></div>
+   <div class="acts">${r.approved?'<button class="btn sm" data-a="hide">Hide from website</button>':'<button class="btn sm pri" data-a="ok">Approve</button>'}${r.photo_url?'<button class="btn sm" data-a="rmpic">Remove photo</button>':''}<button class="btn sm danger" data-a="del">Delete</button></div></article>`}).join('')
   :`<div class="empty">${rFilter==='pending'?'No reviews waiting. New reviews from customers appear here.':'No reviews here yet.'}</div>`;
 }
 $('rChips').addEventListener('click',e=>{const f=e.target.dataset.f;if(f){rFilter=f;drawReviews()}});
@@ -436,9 +437,19 @@ $('rList').addEventListener('click',async e=>{
   if(!sure(b,'Tap again to delete'))return;
   const {error}=await sb.from('reviews').delete().eq('id',id);
   if(error)return toast('Could not delete: '+error.message);
+  await dropPhoto(r.photo_url);
   reviews=reviews.filter(x=>x.id!==id);countReviews();drawReviews();toast('Review deleted');
  }
+ if(b.dataset.a==='rmpic'){
+  if(!sure(b,'Tap again to remove'))return;
+  const {error}=await sb.from('reviews').update({photo_url:null}).eq('id',id);
+  if(error)return toast('Could not update: '+error.message);
+  await dropPhoto(r.photo_url);r.photo_url=null;drawReviews();toast('Photo removed');
+ }
 });
+async function dropPhoto(url){ // delete the file from storage too
+ const m=/\/review-photos\/(.+)$/.exec(url||'');if(m)await sb.storage.from('review-photos').remove([m[1]]);
+}
 async function loadReviews(){
  const {data,error}=await sb.from('reviews').select('*').order('created_at',{ascending:false}).limit(500);
  if(error){toast('Could not load reviews: '+error.message);return}

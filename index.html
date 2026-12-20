@@ -123,7 +123,7 @@ form{background:var(--card);border-radius:24px;padding:clamp(20px,3vw,32px);box-
 .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
 @media(max-width:480px){.row{grid-template-columns:minmax(0,1fr)}}
 label{display:block;font-size:14px;color:var(--muted);margin:14px 0 4px}
-input,textarea{font:inherit;font-size:16px;width:100%;min-height:48px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+input,textarea,select{font:inherit;font-size:16px;width:100%;min-height:48px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
 .sum{position:sticky;top:84px;background:var(--night);color:var(--cream);border-radius:24px;padding:clamp(20px,3vw,32px);overflow:hidden}
 .sum::before{content:"";position:absolute;right:-80px;top:-80px;width:240px;height:240px;border-radius:50%;background:radial-gradient(#f4a84055,#f4a84000 70%);pointer-events:none}
 .sum h3{font-size:24px;margin-bottom:10px}
@@ -146,27 +146,85 @@ input,textarea{font:inherit;font-size:16px;width:100%;min-height:48px;padding:10
 .pc .amt.now{color:#c0392b;font-weight:400}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .sale .of{background:#2e2219}
-.rv-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
-.rv-avg{margin:0;color:var(--muted);font-size:17px}.rv-avg b{color:var(--ink);font-size:22px;font-weight:500}
-.stars{color:#e8a33d;letter-spacing:2px}.stars .e{color:light-dark(#d9cdb6,#4a3d32)}
-.rv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin-top:28px}
-.rv-card{background:var(--card);border-radius:22px;padding:22px 22px 18px;margin:0;position:relative;box-shadow:0 8px 30px light-dark(#5a3d2a14,#0005);display:flex;flex-direction:column;gap:10px}
-.rv-card .qm{position:absolute;top:2px;right:18px;font-size:72px;line-height:1;color:var(--flame);opacity:.35;font-family:Georgia,serif}
-.rv-card blockquote{margin:0;font-size:17px;flex:1}
-.rv-card figcaption{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--muted)}
-.rv-card figcaption img{width:40px;height:40px;border-radius:50%;object-fit:cover}
-.rv-card figcaption b{color:var(--ink);font-weight:500;display:block}
-.rv-empty{color:var(--muted);margin-top:22px}
-.rv-form{background:var(--card);border-radius:22px;padding:22px;margin-top:22px;max-width:720px}
-.rv-form h3{font-size:24px;font-weight:400}
-.rv-stars{border:0;padding:0;margin:10px 0 4px;display:inline-flex;flex-direction:row-reverse;gap:2px}
-.rv-stars legend{font-size:14px;color:var(--muted);margin-bottom:4px;float:left;width:100%}
+.stars{position:relative;display:inline-block;width:max-content;align-self:flex-start;letter-spacing:2px;white-space:nowrap;line-height:1}.stars .e{color:light-dark(#d9cdb6,#4a3d32)}.stars .f{position:absolute;left:0;top:0;overflow:hidden;color:#e8a33d}
+.req{color:#c0392b}
+/* summary */
+.rv-sum{display:grid;grid-template-columns:auto minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:center;background:var(--card);border-radius:24px;padding:26px 30px;margin-top:24px;box-shadow:0 8px 30px light-dark(#5a3d2a14,#0005)}
+.rv-score{display:grid;justify-items:center;gap:4px;text-align:center;padding-right:28px;border-right:1px solid var(--line)}
+.rv-score b{font-size:58px;font-weight:300;line-height:1}
+.rv-score .stars{font-size:20px}
+.rv-score small{color:var(--muted);font-size:14px}
+.rv-dist{display:grid;gap:6px}
+.rv-dist button{all:unset;cursor:pointer;display:grid;grid-template-columns:3.2em minmax(0,1fr) 2.4em;gap:10px;align-items:center;font-size:14px;color:var(--muted);padding:3px 6px;border-radius:8px}
+.rv-dist button:hover,.rv-dist button[aria-pressed=true]{background:light-dark(#f1e9da,#2e241c);color:var(--ink)}
+.rv-dist button:focus-visible{outline:2px solid var(--acc)}
+.rv-dist i{height:9px;border-radius:99px;background:light-dark(#eee5d4,#3a2f26);overflow:hidden;display:block}
+.rv-dist i span{display:block;height:100%;background:#e8a33d;border-radius:99px}
+.rv-dist em{font-style:normal;text-align:right}
+.rv-cta p{margin:0 0 12px;color:var(--muted)}
+/* form */
+.rv-form{background:var(--card);border-radius:24px;padding:24px 26px;margin-top:22px;max-width:760px;box-shadow:0 8px 30px light-dark(#5a3d2a14,#0005)}
+.rv-form-head{display:flex;justify-content:space-between;align-items:center}
+.rv-form h3{font-size:26px;font-weight:400;margin:0}
+.rv-x{all:unset;cursor:pointer;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;font-size:18px;color:var(--muted)}
+.rv-x:hover{background:light-dark(#f1e9da,#2e241c)}.rv-x:focus-visible{outline:2px solid var(--acc)}
+.rv-stars-f{border:0;padding:0;margin:14px 0 2px;display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap}
+.rv-stars-f legend{font-size:14px;color:var(--muted);padding:0;margin-bottom:4px;float:left;width:100%}
+.rv-stars{display:inline-flex;flex-direction:row-reverse}
 .rv-stars input{position:absolute;opacity:0;width:1px;height:1px}
-.rv-stars label{font-size:36px;line-height:1;cursor:pointer;color:light-dark(#d9cdb6,#4a3d32);padding:2px;margin:0}
+.rv-stars label{font-size:40px;line-height:1;cursor:pointer;color:light-dark(#d9cdb6,#4a3d32);padding:0 3px;margin:0;transition:transform .12s}
+.rv-stars label:hover{transform:scale(1.12)}
 .rv-stars input:checked~label,.rv-stars label:hover,.rv-stars label:hover~label{color:#e8a33d}
 .rv-stars input:focus-visible+label{outline:2px solid var(--acc);border-radius:6px}
-.rv-done{background:#1f9d5526;border:1px solid #1f9d55;border-radius:14px;padding:14px 16px;margin-top:22px;max-width:720px}
+.rv-rate-word{font-size:15px;color:var(--muted);min-width:7em}
+.rv-count{display:block;text-align:right;color:var(--muted);font-size:13px;margin-top:4px}
+.rv-photo{margin-top:12px}
+.rv-photo .lbl{display:block;font-size:14px;color:var(--muted);margin-bottom:8px}
+.rv-photo-box{display:flex;gap:16px;align-items:center}
+.rv-photo-box>div:last-child{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.rv-photo-box small{flex-basis:100%;color:var(--muted);font-size:13px}
+.rv-photo-prev{width:96px;height:96px;border-radius:14px;background:light-dark(#f1e9da,#2e241c);display:grid;place-items:center;overflow:hidden;flex:none;color:var(--muted)}
+.rv-photo-prev svg{width:40px;height:40px}.rv-photo-prev img{width:100%;height:100%;object-fit:cover}
+.btn.sm{min-height:40px;padding:6px 16px;font-size:15px}
+.rv-photo-box label.btn{margin:0;cursor:pointer}
+.rv-photo-box input:focus-visible+label,.rv-photo-box label.btn:focus-within{outline:2px solid var(--acc)}
+.rv-verify{margin-top:16px;border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.rv-verify summary{cursor:pointer;font-size:15px}
+.rv-verify p{color:var(--muted);font-size:14px;margin:10px 0 0}
+.rv-note{color:var(--muted);font-size:14px;margin:16px 0 0}
+.rv-done{background:#1f9d5526;border:1px solid #1f9d55;border-radius:14px;padding:14px 18px;margin-top:22px;max-width:760px}
+/* list */
+.rv-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:30px}
+.rv-chips{display:flex;gap:8px;flex-wrap:wrap}
+.rv-chips button{font:inherit;font-size:15px;min-height:40px;padding:6px 16px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.rv-chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.rv-sort{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--muted);margin:0}
+.rv-sort select{width:auto;min-height:40px;padding:6px 10px}
+.rv-grid{columns:3 300px;column-gap:18px;margin-top:18px}
+.rv-card{break-inside:avoid;background:var(--card);border-radius:22px;padding:20px 22px;margin:0 0 18px;box-shadow:0 8px 30px light-dark(#5a3d2a14,#0005);display:flex;flex-direction:column;gap:12px}
+.rv-who{display:flex;gap:12px;align-items:center}
+.rv-av{width:52px;height:52px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:20px;font-weight:500;color:#fff;overflow:hidden;border:0;padding:0}
+.rv-pic{all:unset;cursor:zoom-in;display:block;border-radius:14px;overflow:hidden;aspect-ratio:4/3;background:var(--paper)}.rv-pic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}.rv-pic:hover img{transform:scale(1.03)}.rv-pic:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.rv-who b{display:block;font-weight:500;font-size:17px;line-height:1.2}
+.rv-who small{color:var(--muted);font-size:13px}
+.rv-ver{display:inline-flex;align-items:center;gap:4px;color:#1f8a4c;font-size:13px;font-weight:500;margin-left:6px}
+.rv-ver svg{width:15px;height:15px}
+.rv-card blockquote{margin:0;font-size:16.5px;line-height:1.55}
+.rv-card blockquote.clamp{display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+.rv-read{all:unset;cursor:pointer;color:var(--acc);font-size:14px;align-self:flex-start}
+.rv-read:focus-visible{outline:2px solid var(--acc)}
+.rv-prod{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+.rv-prod img{width:30px;height:30px;border-radius:8px;object-fit:cover}
+.rv-empty{color:var(--muted);margin-top:22px}
+.rv-more{text-align:center;margin-top:8px}
+.rv-lb{border:0;padding:0;background:transparent;max-width:min(92vw,720px);max-height:90vh;overflow:visible}
+.rv-lb::backdrop{background:#000c}
+.rv-lb img{max-width:100%;max-height:86vh;border-radius:16px;display:block}
+.rv-lb .rv-x{position:absolute;top:-14px;right:-14px;background:#fff;color:#14181c}
 .pc .rate{font-size:14px;color:var(--muted)}
+@media(max-width:900px){.rv-sum{grid-template-columns:auto minmax(0,1fr)}.rv-cta{grid-column:1/-1}}
+@media(max-width:560px){.rv-sum{grid-template-columns:minmax(0,1fr);padding:22px}.rv-score{border-right:0;padding-right:0;border-bottom:1px solid var(--line);padding-bottom:16px}.rv-form{padding:20px}}
+@media(prefers-reduced-motion:reduce){.rv-stars label{transition:none}}
 .pc .ofl{font-size:14px;color:#c0392b;font-weight:500}
 .of{background:var(--night);color:var(--cream);border-radius:18px;padding:14px 20px;display:flex;gap:6px 16px;flex-wrap:wrap;align-items:baseline;border-left:6px solid var(--flame)}
 .of b{font-size:19px;font-weight:500;color:var(--flame)}
@@ -241,28 +299,85 @@ footer img{height:84px}
 
 <section class="band" id="reviews">
  <div class="in">
-  <div class="rv-head">
-   <div><span class="eyebrow">Loved by our customers</span><h2>What our customers say</h2>
-    <p class="rv-avg" id="rvAvg"></p></div>
-   <button class="btn d" type="button" id="rvOpen">Write a review</button>
-  </div>
-  <form class="rv-form" id="rvForm" hidden>
-   <h3>Share your experience</h3>
-   <fieldset class="rv-stars"><legend>Your rating</legend>
-    <input type="radio" name="rvRate" id="rs5" value="5"><label for="rs5" title="5 stars"><span class="sr">5 stars</span>★</label><input type="radio" name="rvRate" id="rs4" value="4"><label for="rs4" title="4 stars"><span class="sr">4 stars</span>★</label><input type="radio" name="rvRate" id="rs3" value="3"><label for="rs3" title="3 stars"><span class="sr">3 stars</span>★</label><input type="radio" name="rvRate" id="rs2" value="2"><label for="rs2" title="2 stars"><span class="sr">2 stars</span>★</label><input type="radio" name="rvRate" id="rs1" value="1"><label for="rs1" title="1 star"><span class="sr">1 star</span>★</label>
-   </fieldset>
-   <div class="row">
-    <div><label for="rvName">Your name</label><input id="rvName" maxlength="60" autocomplete="name" required></div>
-    <div><label for="rvProd">Which candle? (optional)</label><select id="rvProd"><option value="">Not about one candle</option></select></div>
+  <span class="eyebrow">Loved by our customers</span>
+  <h2>What our customers say</h2>
+
+  <div class="rv-sum" id="rvSum">
+   <div class="rv-score">
+    <b id="rvScore">–</b>
+    <span id="rvScoreStars"></span>
+    <small id="rvScoreTxt">No reviews yet</small>
    </div>
-   <label for="rvText">Your review</label><textarea id="rvText" rows="3" maxlength="600" required placeholder="How did you like your candles?"></textarea>
-   <div class="acts"><button class="btn f" type="submit" id="rvSend">Send review</button><button class="btn o" type="button" id="rvCancel">Cancel</button></div>
-   <p class="msg" id="rvMsg" role="status"></p>
+   <div class="rv-dist" id="rvDist" role="group" aria-label="Filter reviews by stars"></div>
+   <div class="rv-cta">
+    <p>Bought from us? Tell others how you liked your candles, and add a photo of them.</p>
+    <button class="btn f" type="button" id="rvOpen">Write a review</button>
+   </div>
+  </div>
+
+  <form class="rv-form" id="rvForm" hidden novalidate>
+   <div class="rv-form-head"><h3>Write a review</h3><button class="rv-x" type="button" id="rvCancel" aria-label="Close the review form">✕</button></div>
+
+   <fieldset class="rv-stars-f">
+    <legend>Your rating <span class="req">*</span></legend>
+    <div class="rv-stars">
+     <input type="radio" name="rvRate" id="rs5" value="5"><label for="rs5"><span class="sr">5 stars</span>★</label>
+     <input type="radio" name="rvRate" id="rs4" value="4"><label for="rs4"><span class="sr">4 stars</span>★</label>
+     <input type="radio" name="rvRate" id="rs3" value="3"><label for="rs3"><span class="sr">3 stars</span>★</label>
+     <input type="radio" name="rvRate" id="rs2" value="2"><label for="rs2"><span class="sr">2 stars</span>★</label>
+     <input type="radio" name="rvRate" id="rs1" value="1"><label for="rs1"><span class="sr">1 star</span>★</label>
+    </div>
+    <span class="rv-rate-word" id="rvRateWord" aria-live="polite">Tap a star</span>
+   </fieldset>
+
+   <div class="row">
+    <div><label for="rvName">Your name <span class="req">*</span></label><input id="rvName" maxlength="60" autocomplete="name" placeholder="e.g. Nimali P."></div>
+    <div><label for="rvProd">Which candle?</label><select id="rvProd"><option value="">Not about one candle</option></select></div>
+   </div>
+
+   <label for="rvText">Your review <span class="req">*</span></label>
+   <textarea id="rvText" rows="4" maxlength="600" placeholder="What did you like? How was the scent, the look, the packing and delivery?"></textarea>
+   <small class="rv-count" id="rvCount">0 / 600</small>
+
+   <div class="rv-photo">
+    <span class="lbl">Photo of your candles <small>(optional)</small></span>
+    <div class="rv-photo-box">
+     <div class="rv-photo-prev" id="rvPrev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2.5c1.6 2 2 3.4 0 5-2-1.6-1.6-3 0-5z"/><rect x="7" y="9.5" width="10" height="12" rx="2"/><path d="M7 13.5h10"/></svg></div>
+     <div>
+      <label class="btn o sm" for="rvFile">Choose a photo</label>
+      <input id="rvFile" type="file" accept="image/jpeg,image/png,image/webp" class="sr">
+      <button class="btn o sm" type="button" id="rvFileRm" hidden>Remove</button>
+      <small>Show us how the candles look in your home or as a gift. JPG, PNG or WebP.</small>
+     </div>
+    </div>
+   </div>
+
+   <details class="rv-verify">
+    <summary>Bought from our website? Get a <b>Verified buyer</b> badge</summary>
+    <p>Add your order number (it is in your WhatsApp order message, e.g. ORD-0012) and the phone number you ordered with. We only use these to check your order. They are not shown.</p>
+    <div class="row">
+     <div><label for="rvOrder">Order number</label><input id="rvOrder" maxlength="12" autocomplete="off" placeholder="ORD-0012"></div>
+     <div><label for="rvPhone">Phone you ordered with</label><input id="rvPhone" inputmode="tel" autocomplete="tel" maxlength="20"></div>
+    </div>
+   </details>
+
+   <p class="rv-note">Your name, review and candle photo will show on this website after we check them.</p>
+   <div class="acts"><button class="btn f" type="submit" id="rvSend">Send review</button></div>
+   <p class="msg" id="rvMsg" role="alert"></p>
   </form>
-  <p class="rv-done" id="rvDone" hidden>Thank you for your review! It will appear here once we have checked it.</p>
+
+  <div class="rv-done" id="rvDone" hidden role="status"></div>
+
+  <div class="rv-bar" id="rvBar" hidden>
+   <div class="rv-chips" id="rvChips"></div>
+   <label class="rv-sort"><span>Sort</span><select id="rvSort"><option value="new">Newest</option><option value="high">Highest rated</option><option value="low">Lowest rated</option></select></label>
+  </div>
   <div class="rv-grid" id="rvGrid"></div>
+  <div class="rv-more"><button class="btn o" type="button" id="rvMore" hidden>Show more reviews</button></div>
  </div>
 </section>
+
+<dialog class="rv-lb" id="rvLb"><img id="rvLbImg" alt=""><button type="button" class="rv-x" id="rvLbX" aria-label="Close photo">✕</button></dialog>
 
 <section class="band bulk" id="bulk">
  <div class="in">
@@ -495,30 +610,101 @@ $('codeForm').addEventListener('submit',e=>{e.preventDefault();code=$('oCode').v
 $('f').addEventListener('submit',e=>e.preventDefault());
 
 // ---------- reviews ----------
-let RV=[];
-const starStr=r=>{const n=Math.round(r);return `<span class="stars" aria-label="${(+r).toFixed(1)} out of 5 stars">${'★'.repeat(n)}<span class="e">${'★'.repeat(5-n)}</span></span>`};
+let RV=[],rvStar=0,rvFilter='all',rvShow=6,rvPhoto=null,rvPhotoP=null;
+const RATE_WORD=['Tap a star','Poor','Fair','Good','Very good','Excellent'];
+const starStr=r=>`<span class="stars" role="img" aria-label="${(+r).toFixed(1)} out of 5 stars"><span class="e">★★★★★</span><span class="f" style="width:${Math.max(0,Math.min(5,+r))/5*100}%">★★★★★</span></span>`;
 function rateOf(id){const l=RV.filter(r=>r.product_id===id);return l.length?{avg:l.reduce((s,r)=>s+r.rating,0)/l.length,n:l.length}:null}
+const AV_COL=['#b8571b','#8a5a9e','#2f7d6a','#a8434f','#3d6fa8','#7a6a2f'];
+const initials=n=>n.trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+const avColor=n=>AV_COL[[...n].reduce((s,c)=>s+c.charCodeAt(0),0)%AV_COL.length];
+const okPhoto=u=>/^https:\/\/[a-z0-9]+\.supabase\.co\/storage\/v1\/object\/public\/review-photos\//.test(u||'');
+const TICK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-6.5"/></svg>';
+
 function renderReviews(){
- if(!RV.length){$('rvAvg').textContent='';$('rvGrid').innerHTML='<p class="rv-empty">No reviews yet. Bought from us? Be the first to share how you liked your candles.</p>';return}
- const avg=RV.reduce((s,r)=>s+r.rating,0)/RV.length;
- $('rvAvg').innerHTML=`${starStr(avg)} <b>${avg.toFixed(1)}</b> from ${RV.length} review${RV.length===1?'':'s'}`;
- $('rvGrid').innerHTML=RV.slice(0,12).map(r=>{const p=P.find(x=>x.id===r.product_id);
-  return `<figure class="rv-card"><span class="qm" aria-hidden="true">“</span>${starStr(r.rating)}<blockquote>${esc(r.comment)}</blockquote>
-  <figcaption>${p?`<img src="${esc(imgSrc(p.img))}" alt="">`:''}<span><b>${esc(r.name)}</b>${p?esc(p.name)+' · ':''}${new Date(r.created_at).toLocaleDateString('en-GB',{month:'short',year:'numeric'})}</span></figcaption></figure>`}).join('');
+ const n=RV.length,avg=n?RV.reduce((s,r)=>s+r.rating,0)/n:0,ver=RV.filter(r=>r.verified).length;
+ $('rvScore').textContent=n?avg.toFixed(1):'–';
+ $('rvScoreStars').innerHTML=starStr(avg);
+ $('rvScoreTxt').textContent=n?`Based on ${n} review${n===1?'':'s'}${ver?` · ${ver} verified`:''}`:'No reviews yet';
+ const cnt=[0,0,0,0,0,0];for(const r of RV)cnt[r.rating]++;
+ $('rvDist').innerHTML=[5,4,3,2,1].map(s=>`<button type="button" data-s="${s}" aria-pressed="${rvFilter==='s'+s}" ${cnt[s]?'':'disabled'} aria-label="${s} star reviews: ${cnt[s]}"><span>${s} ★</span><i><span style="width:${n?cnt[s]/n*100:0}%"></span></i><em>${cnt[s]}</em></button>`).join('');
+ $('rvBar').hidden=!n;
+ const ph=RV.filter(r=>okPhoto(r.photo_url)).length;
+ $('rvChips').innerHTML=[['all','All ('+n+')'],...(ver?[['ver','Verified buyers ('+ver+')']]:[]),...(ph?[['photo','With candle photos ('+ph+')']]:[]),...(rvFilter.startsWith('s')?[[rvFilter,rvFilter.slice(1)+' stars ✕']]:[])]
+  .map(([k,l])=>`<button type="button" data-f="${k}" aria-pressed="${rvFilter===k}">${l}</button>`).join('');
+ let L=RV.filter(r=>rvFilter==='all'||(rvFilter==='ver'?r.verified:rvFilter==='photo'?okPhoto(r.photo_url):r.rating===+rvFilter.slice(1)));
+ const so=$('rvSort').value;
+ L=L.slice().sort((a,b)=>so==='high'?b.rating-a.rating||b.created_at.localeCompare(a.created_at):so==='low'?a.rating-b.rating||b.created_at.localeCompare(a.created_at):b.created_at.localeCompare(a.created_at));
+ if(!n){$('rvGrid').innerHTML='<p class="rv-empty">No reviews yet. Bought from us? Be the first to share how you liked your candles.</p>';$('rvMore').hidden=true;return}
+ $('rvGrid').innerHTML=L.slice(0,rvShow).map(r=>{const p=P.find(x=>x.id===r.product_id),pic=okPhoto(r.photo_url);
+  return `<figure class="rv-card">
+   <figcaption class="rv-who"><span class="rv-av" style="background:${avColor(r.name)}" aria-hidden="true">${esc(initials(r.name))}</span>
+    <span><b>${esc(r.name)}${r.verified?`<span class="rv-ver">${TICK}Verified buyer</span>`:''}</b><small>${new Date(r.created_at).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}</small></span></figcaption>
+   ${starStr(r.rating)}
+   <blockquote class="${r.comment.length>260?'clamp':''}">${esc(r.comment)}</blockquote>
+   ${r.comment.length>260?'<button type="button" class="rv-read">Read more</button>':''}
+   ${pic?`<button type="button" class="rv-pic" data-zoom="${esc(r.photo_url)}" aria-label="See the photo from ${esc(r.name)} larger"><img src="${esc(r.photo_url)}" alt="Candles photographed by ${esc(r.name)}" loading="lazy"></button>`:''}
+   ${p?`<div class="rv-prod"><img src="${esc(imgSrc(p.img))}" alt="">${esc(p.name)}</div>`:''}
+  </figure>`}).join('')||'<p class="rv-empty">No reviews match this filter.</p>';
+ $('rvMore').hidden=L.length<=rvShow;
 }
+$('rvDist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;rvFilter=rvFilter==='s'+b.dataset.s?'all':'s'+b.dataset.s;rvShow=6;renderReviews()});
+$('rvChips').addEventListener('click',e=>{const f=e.target.dataset.f;if(!f)return;rvFilter=f.startsWith('s')?'all':f;rvShow=6;renderReviews()});
+$('rvSort').onchange=()=>{rvShow=6;renderReviews()};
+$('rvMore').onclick=()=>{rvShow+=6;renderReviews()};
+$('rvGrid').addEventListener('click',e=>{
+ const z=e.target.closest('[data-zoom]');if(z){$('rvLbImg').src=z.dataset.zoom;$('rvLb').showModal();return}
+ const m=e.target.closest('.rv-read');if(m){const q=m.previousElementSibling;q.classList.toggle('clamp');m.textContent=q.classList.contains('clamp')?'Read more':'Show less'}
+});
+$('rvLbX').onclick=()=>$('rvLb').close();
+$('rvLb').addEventListener('click',e=>{if(e.target===$('rvLb'))$('rvLb').close()});
+
+// form
 function fillRvProducts(){$('rvProd').innerHTML='<option value="">Not about one candle</option>'+P.map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('')}
-$('rvOpen').onclick=()=>{$('rvForm').hidden=false;$('rvDone').hidden=true;$('rvOpen').hidden=true;fillRvProducts();document.querySelector('.rv-stars input[value="5"]').focus()};
-$('rvCancel').onclick=()=>{$('rvForm').hidden=true;$('rvOpen').hidden=false};
+function openRv(){$('rvForm').hidden=false;$('rvDone').hidden=true;$('rvOpen').disabled=true;fillRvProducts();$('rvForm').scrollIntoView({block:'start',behavior:'smooth'});setTimeout(()=>document.querySelector('.rv-stars input[value="5"]').focus({preventScroll:true}),300)}
+function closeRv(){$('rvForm').hidden=true;$('rvOpen').disabled=false}
+$('rvOpen').onclick=openRv;$('rvCancel').onclick=closeRv;
+$('rvForm').addEventListener('change',e=>{if(e.target.name==='rvRate'){rvStar=+e.target.value;$('rvRateWord').textContent=RATE_WORD[rvStar]}});
+$('rvText').addEventListener('input',()=>$('rvCount').textContent=$('rvText').value.length+' / 600');
+async function shrinkPhoto(file,max=900){
+ const img=await createImageBitmap(file);const s=Math.min(1,max/Math.max(img.width,img.height));
+ const c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);
+ c.getContext('2d').drawImage(img,0,0,c.width,c.height);return new Promise(r=>c.toBlob(r,'image/jpeg',.85))}
+function clearPhoto(){rvPhoto=null;rvPhotoP=null;$('rvFile').value='';$('rvFileRm').hidden=true;$('rvPrev').innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2.5c1.6 2 2 3.4 0 5-2-1.6-1.6-3 0-5z"/><rect x="7" y="9.5" width="10" height="12" rx="2"/><path d="M7 13.5h10"/></svg>'}
+$('rvFile').onchange=async()=>{
+ const f=$('rvFile').files[0];if(!f)return;$('rvMsg').textContent='';
+ if(!/^image\/(jpeg|png|webp)$/.test(f.type)){$('rvMsg').textContent='Please choose a JPG, PNG or WebP photo.';clearPhoto();return}
+ if(f.size>15*1024*1024){$('rvMsg').textContent='That photo is too large. Please choose one under 15 MB.';clearPhoto();return}
+ try{rvPhotoP=shrinkPhoto(f);rvPhoto=await rvPhotoP;rvPhotoP=null;$('rvPrev').innerHTML=`<img src="${URL.createObjectURL(rvPhoto)}" alt="">`;$('rvFileRm').hidden=false}
+ catch(e){rvPhotoP=null;$('rvMsg').textContent='We could not read that photo. Please try another one.';clearPhoto()}
+};
+$('rvFileRm').onclick=clearPhoto;
 $('rvForm').addEventListener('submit',async e=>{
- e.preventDefault();
- const rating=+(document.querySelector('input[name=rvRate]:checked')?.value||0);
- if(!rating){$('rvMsg').textContent='Please choose a star rating.';return}
- if(!sb){$('rvMsg').textContent='Reviews are not available right now. Please message us on WhatsApp.';return}
- const b=$('rvSend');b.disabled=true;b.textContent='Sending…';
- const {error}=await sb.rpc('submit_review',{p_name:$('rvName').value,p_rating:rating,p_comment:$('rvText').value,p_product:$('rvProd').value||null});
- b.disabled=false;b.textContent='Send review';
- if(error){$('rvMsg').textContent=error.message||'Could not send your review. Please try again.';return}
- $('rvForm').reset();$('rvMsg').textContent='';$('rvForm').hidden=true;$('rvDone').hidden=false;$('rvOpen').hidden=false;
+ e.preventDefault();const msg=t=>{$('rvMsg').textContent=t};
+ if(!rvStar)return msg('Please choose a star rating.');
+ if($('rvName').value.trim().length<2){$('rvName').focus();return msg('Please add your name.')}
+ if($('rvText').value.trim().length<10){$('rvText').focus();return msg('Please write a little more about your candles (at least 10 letters).')}
+ if($('rvOrder').value.trim()&&$('rvPhone').value.replace(/\D/g,'').length<9){$('rvPhone').focus();return msg('Add the phone number you ordered with, so we can confirm your order.')}
+ if(!sb)return msg('Reviews are not available right now. Please message us on WhatsApp.');
+ const b=$('rvSend');b.disabled=true;b.textContent='Sending…';msg('');
+ try{
+  let url=null;
+  if(rvPhotoP){b.textContent='Preparing photo…';try{await rvPhotoP}catch(e){}}
+  if(rvPhoto){
+   b.textContent='Uploading photo…';
+   const path='r/'+crypto.randomUUID()+'.jpg';
+   const {error}=await sb.storage.from('review-photos').upload(path,rvPhoto,{contentType:'image/jpeg',upsert:false});
+   if(error)throw new Error('Your photo could not be uploaded. Try again, or remove the photo.');
+   url=sb.storage.from('review-photos').getPublicUrl(path).data.publicUrl;
+   b.textContent='Sending…';
+  }
+  const {data,error}=await sb.rpc('submit_review',{p_name:$('rvName').value,p_rating:rvStar,p_comment:$('rvText').value,p_product:$('rvProd').value||null,
+   p_photo:url,p_order:$('rvOrder').value||null,p_phone:$('rvPhone').value||null});
+  if(error)throw new Error(error.message||'Could not send your review. Please try again.');
+  $('rvDone').innerHTML=`<b>Thank you, ${esc($('rvName').value.trim().split(/\s+/)[0])}!</b> Your review has been sent${data?.verified?' with a <b>Verified buyer</b> badge':''}. It will appear here once we have checked it.`;
+  $('rvForm').reset();clearPhoto();rvStar=0;$('rvRateWord').textContent=RATE_WORD[0];$('rvCount').textContent='0 / 600';
+  closeRv();$('rvDone').hidden=false;
+ }catch(err){msg(err.message)}
+ finally{b.disabled=false;b.textContent='Send review'}
 });
 $('bulkWa').href=waUrl('Hello H&H Creations, I would like a bulk candle quote for our business.');
 $('yr').textContent=new Date().getFullYear();
@@ -534,7 +720,7 @@ if(sb){
    renderShop();draw();requestQuote();
   });
   renderShop();draw();requestQuote();
-  sb.from('reviews').select('name,rating,comment,product_id,created_at').order('created_at',{ascending:false}).limit(100).then(({data})=>{RV=data||[];renderReviews();renderShop();draw()});
+  sb.from('reviews').select('name,rating,comment,product_id,created_at,photo_url,verified').order('created_at',{ascending:false}).limit(100).then(({data})=>{RV=data||[];renderReviews();renderShop();draw()});
  });
 }
 }
