@@ -19,16 +19,16 @@ function sure(btn,label){ // two-tap confirm
 const waNum=p=>{let d=String(p||'').replace(/\D/g,'');if(d.startsWith('0'))d='94'+d.slice(1);else if(d.length===9)d='94'+d;return d};
 
 let cfg={prefix:'HH-',delivery:500,bank:{bank:'Seylan Bank',acc:'038012546989120',branch:'Matale Branch',holder:'M D F HISHMA'}};
-let products=[],offers=[],orders=[],invoices=[];
+let products=[],offers=[],orders=[],invoices=[],reviews=[];
 let draft=null;
 
 // ================= navigation =================
-const VIEWS=['dashboard','orders','invoices','products','offers','settings'];
+const VIEWS=['dashboard','orders','invoices','products','offers','reviews','settings'];
 function route(){
  const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'dashboard';
  for(const n of VIEWS)$('v-'+n).hidden=n!==v;
  for(const a of document.querySelectorAll('#nav a'))if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
- ({dashboard:drawDash,orders:drawOrders,invoices:drawInv,products:drawProducts,offers:drawOffers,settings:drawSettings})[v]();
+ ({dashboard:drawDash,orders:drawOrders,invoices:drawInv,products:drawProducts,offers:drawOffers,reviews:drawReviews,settings:drawSettings})[v]();
  window.scrollTo(0,0);
 }
 addEventListener('hashchange',route);
@@ -45,6 +45,8 @@ function drawDash(){
   <div class="kpi"><b>${month.length}</b><span>Orders this month</span></div>
   <div class="kpi"><b>${rs0(month.reduce((s,o)=>s+(+o.total||0),0))}</b><span>Ordered this month</span></div>
   <a class="kpi due" href="#invoices" style="text-decoration:none;color:inherit" data-inv="list"><b>${rs0(due)}</b><span>Unpaid invoices</span></a>`;
+ const ok=reviews.filter(r=>r.approved),wait=reviews.length-ok.length;
+ if(reviews.length)$('kpis').insertAdjacentHTML('beforeend',`<a class="kpi" href="#reviews" style="text-decoration:none;color:inherit"><b>${ok.length?(ok.reduce((s,r)=>s+r.rating,0)/ok.length).toFixed(1)+' ★':'–'}</b><span>${ok.length} review${ok.length===1?'':'s'} on the website${wait?' · '+wait+' waiting':''}</span></a>`);
  const last=orders.slice(0,6);
  $('dashOrders').innerHTML=last.length?last.map(o=>`<div class="mini"><div><b>${esc(o.no)}</b> · ${esc(o.name)}<small>${esc(ftime(o.created_at))} · ${o.units} item${o.units===1?'':'s'}</small></div><div style="text-align:right">${rs0(o.total)}<br><span class="pill ${o.status}">${label(o.status)}</span></div></div>`).join('')
   :'<div class="empty">No orders yet. Orders placed on the website show up here.</div>';
@@ -138,7 +140,8 @@ function listen(){
   else if(p.eventType==='UPDATE'){const i=orders.findIndex(o=>o.id===p.new.id);if(i>=0)orders[i]=p.new}
   else if(p.eventType==='DELETE'){orders=orders.filter(o=>o.id!==p.old.id)}
   countNew();refresh();
- }).subscribe(s=>{$('live').classList.toggle('off',s!=='SUBSCRIBED');$('live').textContent=s==='SUBSCRIBED'?'Live: new orders appear by themselves':'Not live. Reload to see new orders'});
+ }).on('postgres_changes',{event:'INSERT',schema:'public',table:'reviews'},p=>{reviews.unshift(p.new);countReviews();toast('New review from '+p.new.name);if(location.hash==='#reviews')drawReviews()})
+ .subscribe(s=>{$('live').classList.toggle('off',s!=='SUBSCRIBED');$('live').textContent=s==='SUBSCRIBED'?'Live: new orders appear by themselves':'Not live. Reload to see new orders'});
 }
 function refresh(){const v=location.hash.slice(1)||'dashboard';if(v==='orders'){if(!document.activeElement?.closest('.ord'))drawOrders();else drawChips()}else if(v==='dashboard')drawDash()}
 function ding(){try{const c=new AudioContext(),o=c.createOscillator(),g=c.createGain();o.frequency.value=880;g.gain.setValueAtTime(.15,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.6);o.connect(g).connect(c.destination);o.start();o.stop(c.currentTime+.6)}catch(e){}}
@@ -403,6 +406,45 @@ $('fDel').onclick=async()=>{
  await loadOffers();drawOffers();$('fDlg').close();toast('Offer deleted');
 };
 
+// ================= reviews =================
+let rFilter='pending';
+const stars=n=>'★'.repeat(n)+'<span class="e">'+'★'.repeat(5-n)+'</span>';
+function countReviews(){const n=reviews.filter(r=>!r.approved).length;$('rvCnt').textContent=n;$('rvCnt').hidden=!n}
+function drawReviews(){
+ const pend=reviews.filter(r=>!r.approved).length,shown=reviews.length-pend;
+ $('rChips').innerHTML=[['pending','Waiting for approval ('+pend+')'],['approved','On the website ('+shown+')'],['all','All ('+reviews.length+')']]
+  .map(([k,n])=>`<button data-f="${k}" aria-pressed="${rFilter===k}">${n}</button>`).join('');
+ const rows=reviews.filter(r=>rFilter==='all'||(rFilter==='pending'?!r.approved:r.approved));
+ $('rList').innerHTML=rows.length?rows.map(r=>{const p=r.product_id&&products.find(x=>x.id===r.product_id);
+  return `<article class="rv ${r.approved?'':'is-new'}" data-id="${r.id}">
+   <div class="rv-top"><span class="rstars">${stars(r.rating)}</span><span class="pill ${r.approved?'st-live':'new'}">${r.approved?'On website':'Waiting'}</span></div>
+   <blockquote>${esc(r.comment)}</blockquote>
+   <small><b>${esc(r.name)}</b>${p?' · '+esc(p.name):''} · ${esc(ftime(r.created_at))}</small>
+   <div class="acts">${r.approved?'<button class="btn sm" data-a="hide">Hide from website</button>':'<button class="btn sm pri" data-a="ok">Approve</button>'}<button class="btn sm danger" data-a="del">Delete</button></div></article>`}).join('')
+  :`<div class="empty">${rFilter==='pending'?'No reviews waiting. New reviews from customers appear here.':'No reviews here yet.'}</div>`;
+}
+$('rChips').addEventListener('click',e=>{const f=e.target.dataset.f;if(f){rFilter=f;drawReviews()}});
+$('rList').addEventListener('click',async e=>{
+ const b=e.target.closest('button');if(!b)return;const id=b.closest('.rv').dataset.id;const r=reviews.find(x=>x.id===id);if(!r)return;
+ if(b.dataset.a==='ok'||b.dataset.a==='hide'){
+  const approved=b.dataset.a==='ok';
+  const {error}=await sb.from('reviews').update({approved}).eq('id',id);
+  if(error)return toast('Could not update: '+error.message);
+  r.approved=approved;countReviews();drawReviews();toast(approved?'Review is now on the website':'Review hidden from the website');
+ }
+ if(b.dataset.a==='del'){
+  if(!sure(b,'Tap again to delete'))return;
+  const {error}=await sb.from('reviews').delete().eq('id',id);
+  if(error)return toast('Could not delete: '+error.message);
+  reviews=reviews.filter(x=>x.id!==id);countReviews();drawReviews();toast('Review deleted');
+ }
+});
+async function loadReviews(){
+ const {data,error}=await sb.from('reviews').select('*').order('created_at',{ascending:false}).limit(500);
+ if(error){toast('Could not load reviews: '+error.message);return}
+ reviews=data;countReviews();
+}
+
 // ================= settings =================
 function drawSettings(){
  const b=cfg.bank||{};$('sBank').value=b.bank||'';$('sAcc').value=b.acc||'';$('sBr').value=b.branch||'';$('sHold').value=b.holder||'';
@@ -422,11 +464,11 @@ async function loadSettings(){
 // ================= login =================
 async function enter(session){
  $('meEmail').textContent=session.user.email;
- await Promise.all([loadSettings(),loadProducts(),loadOffers(),loadOrders(),loadInvoices()]);
+ await Promise.all([loadSettings(),loadProducts(),loadOffers(),loadOrders(),loadInvoices(),loadReviews()]);
  $('gate').hidden=true;$('app').hidden=false;
  draft=null;route();listen();
 }
-function leave(){$('app').hidden=true;$('gate').hidden=false;orders=invoices=products=offers=[];if(chan){sb.removeChannel(chan);chan=null}$('lEmail').focus()}
+function leave(){$('app').hidden=true;$('gate').hidden=false;orders=invoices=products=offers=reviews=[];if(chan){sb.removeChannel(chan);chan=null}$('lEmail').focus()}
 $('loginForm').addEventListener('submit',async e=>{
  e.preventDefault();$('lErr').textContent='';$('lBtn').disabled=true;$('lBtn').textContent='Logging in…';
  const {data,error}=await sb.auth.signInWithPassword({email:$('lEmail').value.trim(),password:$('lPass').value});

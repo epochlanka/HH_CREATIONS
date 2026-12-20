@@ -155,6 +155,27 @@ input,textarea{font:inherit;font-size:16px;width:100%;min-height:48px;padding:10
 .pc .amt.now{color:#c0392b;font-weight:400}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .sale .of{background:#2e2219}
+.rv-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.rv-avg{margin:0;color:var(--muted);font-size:17px}.rv-avg b{color:var(--ink);font-size:22px;font-weight:500}
+.stars{color:#e8a33d;letter-spacing:2px}.stars .e{color:light-dark(#d9cdb6,#4a3d32)}
+.rv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin-top:28px}
+.rv-card{background:var(--card);border-radius:22px;padding:22px 22px 18px;margin:0;position:relative;box-shadow:0 8px 30px light-dark(#5a3d2a14,#0005);display:flex;flex-direction:column;gap:10px}
+.rv-card .qm{position:absolute;top:2px;right:18px;font-size:72px;line-height:1;color:var(--flame);opacity:.35;font-family:Georgia,serif}
+.rv-card blockquote{margin:0;font-size:17px;flex:1}
+.rv-card figcaption{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--muted)}
+.rv-card figcaption img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.rv-card figcaption b{color:var(--ink);font-weight:500;display:block}
+.rv-empty{color:var(--muted);margin-top:22px}
+.rv-form{background:var(--card);border-radius:22px;padding:22px;margin-top:22px;max-width:720px}
+.rv-form h3{font-size:24px;font-weight:400}
+.rv-stars{border:0;padding:0;margin:10px 0 4px;display:inline-flex;flex-direction:row-reverse;gap:2px}
+.rv-stars legend{font-size:14px;color:var(--muted);margin-bottom:4px;float:left;width:100%}
+.rv-stars input{position:absolute;opacity:0;width:1px;height:1px}
+.rv-stars label{font-size:36px;line-height:1;cursor:pointer;color:light-dark(#d9cdb6,#4a3d32);padding:2px;margin:0}
+.rv-stars input:checked~label,.rv-stars label:hover,.rv-stars label:hover~label{color:#e8a33d}
+.rv-stars input:focus-visible+label{outline:2px solid var(--acc);border-radius:6px}
+.rv-done{background:#1f9d5526;border:1px solid #1f9d55;border-radius:14px;padding:14px 16px;margin-top:22px;max-width:720px}
+.pc .rate{font-size:14px;color:var(--muted)}
 .pc .ofl{font-size:14px;color:#c0392b;font-weight:500}
 .of{background:var(--night);color:var(--cream);border-radius:18px;padding:14px 20px;display:flex;gap:6px 16px;flex-wrap:wrap;align-items:baseline;border-left:6px solid var(--flame)}
 .of b{font-size:19px;font-weight:500;color:var(--flame)}
@@ -183,7 +204,7 @@ footer img{height:84px}
 </style></head><body>
 <nav>
  <a class="brand" href="#top" aria-label="H&amp;H Creations home"><img src="img/logo-light.png" alt="H&amp;H Creations"></a>
- <div class="links"><a href="#offers" id="navOffers" hidden>Offers</a><a href="#shop">Shop</a><a href="#gallery">Gallery</a><a href="#bulk">Hotels &amp; bulk</a><a href="#contact">Contact</a><a class="cta" href="#order">Basket<span class="cnt" id="navCnt">0</span></a></div>
+ <div class="links"><a href="#offers" id="navOffers" hidden>Offers</a><a href="#shop">Shop</a><a href="#gallery">Gallery</a><a href="#reviews">Reviews</a><a href="#bulk">Hotels &amp; bulk</a><a href="#contact">Contact</a><a class="cta" href="#order">Basket<span class="cnt" id="navCnt">0</span></a></div>
 </nav>
 
 <header class="hero" id="top">
@@ -238,6 +259,31 @@ footer img{height:84px}
    <figure><img src="img/daisy-floating.jpg" alt="Daisy flower candles floating in a glass bowl" loading="lazy"><figcaption>Floating daisies</figcaption></figure>
    <figure><img src="img/tealight-gift-boxes.jpg" alt="Tealights in kraft gift boxes with windows" loading="lazy"><figcaption>Gift boxes</figcaption></figure>
   </div>
+ </div>
+</section>
+
+<section class="band" id="reviews">
+ <div class="in">
+  <div class="rv-head">
+   <div><span class="eyebrow">Loved by our customers</span><h2>What our customers say</h2>
+    <p class="rv-avg" id="rvAvg"></p></div>
+   <button class="btn d" type="button" id="rvOpen">Write a review</button>
+  </div>
+  <form class="rv-form" id="rvForm" hidden>
+   <h3>Share your experience</h3>
+   <fieldset class="rv-stars"><legend>Your rating</legend>
+    <input type="radio" name="rvRate" id="rs5" value="5"><label for="rs5" title="5 stars"><span class="sr">5 stars</span>★</label><input type="radio" name="rvRate" id="rs4" value="4"><label for="rs4" title="4 stars"><span class="sr">4 stars</span>★</label><input type="radio" name="rvRate" id="rs3" value="3"><label for="rs3" title="3 stars"><span class="sr">3 stars</span>★</label><input type="radio" name="rvRate" id="rs2" value="2"><label for="rs2" title="2 stars"><span class="sr">2 stars</span>★</label><input type="radio" name="rvRate" id="rs1" value="1"><label for="rs1" title="1 star"><span class="sr">1 star</span>★</label>
+   </fieldset>
+   <div class="row">
+    <div><label for="rvName">Your name</label><input id="rvName" maxlength="60" autocomplete="name" required></div>
+    <div><label for="rvProd">Which candle? (optional)</label><select id="rvProd"><option value="">Not about one candle</option></select></div>
+   </div>
+   <label for="rvText">Your review</label><textarea id="rvText" rows="3" maxlength="600" required placeholder="How did you like your candles?"></textarea>
+   <div class="acts"><button class="btn f" type="submit" id="rvSend">Send review</button><button class="btn o" type="button" id="rvCancel">Cancel</button></div>
+   <p class="msg" id="rvMsg" role="status"></p>
+  </form>
+  <p class="rv-done" id="rvDone" hidden>Thank you for your review! It will appear here once we have checked it.</p>
+  <div class="rv-grid" id="rvGrid"></div>
  </div>
 </section>
 
@@ -365,7 +411,7 @@ function dealFor(p){
  return best}
 const card=p=>{const d=dealFor(p);return `<article class="pc" data-id="${esc(p.id)}">
  <div class="ph"><img src="${esc(imgSrc(p.img))}" alt="${esc(p.name)}" loading="lazy" style="object-position:${esc(p.pos)}">${d?`<span class="off-badge">${esc(d.label)}</span>`:''}</div>
- <div class="bd">${p.tag?`<span class="tag">${esc(p.tag)}</span>`:''}<h3>${esc(p.name)}</h3>${d?`<span class="ofl">${esc(d.title)}</span>`:''}<p>${esc(p.d)}</p>
+ <div class="bd">${p.tag?`<span class="tag">${esc(p.tag)}</span>`:''}<h3>${esc(p.name)}</h3>${(r=>r?`<span class="rate">${starStr(r.avg)} ${r.avg.toFixed(1)} (${r.n})</span>`:'')(rateOf(p.id))}${d?`<span class="ofl">${esc(d.title)}</span>`:''}<p>${esc(p.d)}</p>
  <div class="pr"><span>${d?`<span class="amt now">${rs(d.now)}</span><s class="was"><span class="sr">Was </span>${rs(p.p[0])}</s>`:`<span class="amt">${rs(p.p[0])}</span>`}</span>
  <span class="step"><button type="button" data-a="-" aria-label="Remove one ${esc(p.name)}">−</button><output class="q" data-q="${esc(p.id)}" aria-live="polite">0</output><button type="button" data-a="+" aria-label="Add one ${esc(p.name)}">+</button></span></div></div></article>`};
 function renderShop(){
@@ -470,10 +516,37 @@ $('place').onclick=async()=>{
 $('copy').onclick=async()=>{if(!check())return;try{await navigator.clipboard.writeText(message(totals()));$('msg').textContent='Copied. Paste it into a WhatsApp chat with us.'}catch(e){$('msg').textContent='Copy was blocked. Use the WhatsApp button instead.'}};
 $('codeForm').addEventListener('submit',e=>{e.preventDefault();code=$('oCode').value.trim().toUpperCase();$('oCode').value=code;$('codeMsg').textContent=code?'Checking…':'';draw();requestQuote()});
 $('f').addEventListener('submit',e=>e.preventDefault());
+
+// ---------- reviews ----------
+let RV=[];
+const starStr=r=>{const n=Math.round(r);return `<span class="stars" aria-label="${(+r).toFixed(1)} out of 5 stars">${'★'.repeat(n)}<span class="e">${'★'.repeat(5-n)}</span></span>`};
+function rateOf(id){const l=RV.filter(r=>r.product_id===id);return l.length?{avg:l.reduce((s,r)=>s+r.rating,0)/l.length,n:l.length}:null}
+function renderReviews(){
+ if(!RV.length){$('rvAvg').textContent='';$('rvGrid').innerHTML='<p class="rv-empty">No reviews yet. Bought from us? Be the first to share how you liked your candles.</p>';return}
+ const avg=RV.reduce((s,r)=>s+r.rating,0)/RV.length;
+ $('rvAvg').innerHTML=`${starStr(avg)} <b>${avg.toFixed(1)}</b> from ${RV.length} review${RV.length===1?'':'s'}`;
+ $('rvGrid').innerHTML=RV.slice(0,12).map(r=>{const p=P.find(x=>x.id===r.product_id);
+  return `<figure class="rv-card"><span class="qm" aria-hidden="true">“</span>${starStr(r.rating)}<blockquote>${esc(r.comment)}</blockquote>
+  <figcaption>${p?`<img src="${esc(imgSrc(p.img))}" alt="">`:''}<span><b>${esc(r.name)}</b>${p?esc(p.name)+' · ':''}${new Date(r.created_at).toLocaleDateString('en-GB',{month:'short',year:'numeric'})}</span></figcaption></figure>`}).join('');
+}
+function fillRvProducts(){$('rvProd').innerHTML='<option value="">Not about one candle</option>'+P.map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('')}
+$('rvOpen').onclick=()=>{$('rvForm').hidden=false;$('rvDone').hidden=true;$('rvOpen').hidden=true;fillRvProducts();document.querySelector('.rv-stars input[value="5"]').focus()};
+$('rvCancel').onclick=()=>{$('rvForm').hidden=true;$('rvOpen').hidden=false};
+$('rvForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const rating=+(document.querySelector('input[name=rvRate]:checked')?.value||0);
+ if(!rating){$('rvMsg').textContent='Please choose a star rating.';return}
+ if(!sb){$('rvMsg').textContent='Reviews are not available right now. Please message us on WhatsApp.';return}
+ const b=$('rvSend');b.disabled=true;b.textContent='Sending…';
+ const {error}=await sb.rpc('submit_review',{p_name:$('rvName').value,p_rating:rating,p_comment:$('rvText').value,p_product:$('rvProd').value||null});
+ b.disabled=false;b.textContent='Send review';
+ if(error){$('rvMsg').textContent=error.message||'Could not send your review. Please try again.';return}
+ $('rvForm').reset();$('rvMsg').textContent='';$('rvForm').hidden=true;$('rvDone').hidden=false;$('rvOpen').hidden=false;
+});
 $('bulkWa').href=waUrl('Hello H&H Creations, I would like a bulk candle quote for our business.');
 $('yr').textContent=new Date().getFullYear();
 
-renderShop();draw();
+renderShop();draw();renderReviews();
 if(sb){
  sb.from('products').select('*').order('sort').then(({data,error})=>{
   if(error||!data?.length)return;
@@ -484,6 +557,7 @@ if(sb){
    renderShop();draw();requestQuote();
   });
   renderShop();draw();requestQuote();
+  sb.from('reviews').select('name,rating,comment,product_id,created_at').order('created_at',{ascending:false}).limit(100).then(({data})=>{RV=data||[];renderReviews();renderShop();draw()});
  });
 }
 }

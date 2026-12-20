@@ -29,6 +29,7 @@
    <a href="#invoices" data-v="invoices">Invoices</a>
    <a href="#products" data-v="products">Products</a>
    <a href="#offers" data-v="offers">Offers</a>
+   <a href="#reviews" data-v="reviews">Reviews <span class="cnt" id="rvCnt" hidden>0</span></a>
    <a href="#settings" data-v="settings">Settings</a>
   </nav>
   <div class="me"><span id="meEmail"></span><button id="bOut" class="ghost">Log out</button></div>
@@ -119,6 +120,14 @@
    <header class="vh"><h1>Offers</h1><button class="btn pri" id="fAdd">+ Create offer</button></header>
    <p class="hint">Offers without a code show on product cards (new price, old price crossed out, “% off” badge) and in the “On offer now” section of the website, and are taken off in the basket. Offers with a code stay hidden until a customer types the code. If two offers cover the same candle, the bigger one wins.</p>
    <div id="fList"></div>
+  </section>
+
+  <!-- reviews -->
+  <section class="view" id="v-reviews" hidden>
+   <header class="vh"><h1>Reviews</h1></header>
+   <p class="hint">Customers write reviews on the website. A review only shows on the website after you approve it.</p>
+   <div class="bar"><div class="chips" id="rChips"></div></div>
+   <div id="rList"></div>
   </section>
 
   <!-- settings -->

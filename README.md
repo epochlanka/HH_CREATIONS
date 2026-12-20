@@ -30,6 +30,7 @@ Website by Epoch IT, Matale.
 - **Invoices**: make, save, download (PDF / image) and copy invoices; mark them paid.
 - **Products**: add, edit, hide or delete candles, upload photos, and set retail, 200+ and 500+ prices. Changes show on the website straight away.
 - **Offers**: percent or rupee discounts on the whole order or one candle, with an optional minimum order, dates and a code. Offers without a code are shown on the website and apply by themselves.
+- **Reviews**: customers write reviews (stars + comment) on the website; they appear on the site only after you approve them here.
 - **Settings**: bank details, delivery fee and invoice number prefix.
 
 Prices, bulk tiers and offers are recalculated in the database when an order is placed (`place_order`), so customers can't change prices in their browser.
