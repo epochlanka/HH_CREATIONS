@@ -169,7 +169,7 @@ footer img{height:84px}
   <h1>Handmade candles that <em>glow</em> with character</h1>
   <p>Peony and daisy flower candles, cement pot candles, scented glass candles and tealights, made by hand by H&amp;H Creations.</p>
   <div class="btns"><a class="btn f" href="#shop">Shop the candles</a><a class="btn w" href="https://wa.me/94778627938" target="_blank" rel="noopener">Order on WhatsApp</a></div>
-  <div class="stats"><div><b>7</b><span>handmade designs</span></div><div><b>4</b><span>more coming soon</span></div><div><b>200+</b><span>bulk prices for hotels</span></div></div>
+  <div class="stats"><div><b>11</b><span>handmade designs</span></div><div><b>Rs. 100</b><span>lowest price</span></div><div><b>200+</b><span>bulk prices for hotels</span></div></div>
  </div>
  <div class="col" aria-label="Photos of H&amp;H Creations candles">
   <div class="halo"></div>
@@ -177,7 +177,7 @@ footer img{height:84px}
   <div class="c c1 bob"><img src="img/pl-peony.jpg" alt="Pink and white peony flower candles"></div>
   <div class="c c2 bob b"><img src="img/pl-mini-glass.jpg" alt="H&amp;H lavender scented mini glass candle"></div>
   <div class="c c3 bob c"><img src="img/pl-cement-pot.jpg" alt="Ribbed cement pot candle"></div>
-  <div class="chip"><i></i><div><b>From Rs. 250</b><small>Order on WhatsApp</small></div></div>
+  <div class="chip"><i></i><div><b>From Rs. 100</b><small>Order on WhatsApp</small></div></div>
  </div>
 </header>
 
@@ -192,8 +192,6 @@ footer img{height:84px}
   <h2>Our candles</h2>
   <p class="lead">Add what you like to your basket, then send us the order on WhatsApp. Ordering 200 or more? Bulk prices apply automatically.</p>
   <div class="shop" id="shopGrid"></div>
-  <h3 class="soonh">Coming soon</h3>
-  <div class="soon" id="soonGrid"></div>
  </div>
 </section>
 
@@ -221,7 +219,7 @@ footer img{height:84px}
      <thead><tr><th>Product (Rs.)</th><th>Retail</th><th>200+ units</th><th>500+ units</th></tr></thead>
      <tbody id="ptBody"></tbody>
     </table></div>
-    <div class="note">Prices per unit in Sri Lankan rupees. A tealight pack counts as one unit.</div>
+    <div class="note">Prices per unit in Sri Lankan rupees. A tealight pack counts as one unit. Our newest candles are sold at the retail price, so ask us about bulk prices for them.</div>
    </div>
    <div>
     <h3 style="font-size:24px;margin-bottom:10px">What we suggest</h3>
@@ -297,7 +295,11 @@ const P=[
  {id:'stea',name:'Scented tealight candle (10-pack)',d:'Ten scented tealights, perfect for spas and calm evenings.',img:'pl-tealights.jpg',pos:'50% 50%',p:[600,540,510]},
  {id:'tea',name:'Tealight candle (10-pack)',d:'Ten tealights for events, prayers and weddings.',img:'tealights-colour.jpg',pos:'50% 60%',p:[500,450,425]},
  {id:'glass',name:'Scented mini glass candle',d:'A scented candle in a small glass. Ideal for guest rooms.',img:'pl-mini-glass.jpg',pos:'50% 50%',p:[600,540,510]},
- {id:'daisy',name:'Daisy flower candle',d:'Bright daisy candles in many colours. They float too.',img:'daisy-floating.jpg',pos:'50% 50%',p:[250,225,210]}
+ {id:'daisy',name:'Daisy flower candle',d:'Bright daisy candles in many colours. They float too.',img:'daisy-floating.jpg',pos:'50% 50%',p:[250,225,210]},
+ {id:'bubble',name:'Mini bubble candle',d:'A sweet stack of wax bubbles. Pretty on a shelf or desk.',img:'soon-bubble.jpg',pos:'50% 50%',p:[250,250,250],nb:1,tag:'New'},
+ {id:'jar',name:'Mini jar candle',d:'A little candle poured into a glass jar and tied with twine.',img:'soon-jar.jpg',pos:'50% 50%',p:[250,250,250],nb:1,tag:'New'},
+ {id:'xmas',name:'Mini Christmas candle',d:'Tree-shaped candles in festive colours for the season.',img:'soon-christmas.jpg',pos:'50% 50%',p:[450,450,450],nb:1,tag:'New'},
+ {id:'succ',name:'Succulent tealight candle',d:'Tealights shaped like little succulents. Great for favours.',img:'soon-succulent.jpg',pos:'50% 50%',p:[100,100,100],nb:1,tag:'New'}
 ];
 const cart={};
 const units=()=>Object.values(cart).reduce((a,b)=>a+b,0);
@@ -308,9 +310,7 @@ $('shopGrid').innerHTML=P.map(p=>`<article class="pc" data-id="${p.id}">
  <div class="bd">${p.tag?`<span class="tag">${p.tag}</span>`:''}<h3>${p.name}</h3><p>${p.d}</p>
  <div class="pr"><span class="amt">${rs(p.p[0])}</span>
  <span class="step"><button type="button" data-a="-" aria-label="Remove one ${p.name}">−</button><output id="q_${p.id}" aria-live="polite">0</output><button type="button" data-a="+" aria-label="Add one ${p.name}">+</button></span></div></div></article>`).join('');
-const S=[['Mini bubble candle',250,'soon-bubble.jpg'],['Mini jar candle',250,'soon-jar.jpg'],['Mini Christmas candle',450,'soon-christmas.jpg'],['Succulent tealight candle',100,'soon-succulent.jpg']];
-$('soonGrid').innerHTML=S.map(([n,pr,im])=>`<article class="sc"><span class="rb">Coming soon</span><img src="img/${im}" alt="${n}" loading="lazy"><div class="bd"><h4>${n}</h4><span class="amt">${rs(pr)}</span></div></article>`).join('');
-$('ptBody').innerHTML=P.map(p=>`<tr><td>${p.name}</td><td>${p.p[0]}</td><td class="b">${p.p[1]}</td><td class="b">${p.p[2]}</td></tr>`).join('');
+$('ptBody').innerHTML=P.map(p=>`<tr><td>${p.name}</td><td>${p.p[0]}</td>${p.nb?'<td colspan="2">Ask us</td>':`<td class="b">${p.p[1]}</td><td class="b">${p.p[2]}</td>`}</tr>`).join('');
 
 $('shopGrid').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const id=b.closest('.pc').dataset.id;set(id,(cart[id]||0)+(b.dataset.a==='+'?1:-1))});
 $('lines').addEventListener('click',e=>{const id=e.target.dataset.rm;if(id)set(id,0)});
